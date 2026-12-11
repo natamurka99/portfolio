@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Natalia Ushenko Levdikova · Level & Game Designer</title>
+<meta name="description" content="Portfolio of Natalia Ushenko Levdikova: Level Design, Game Design, Technical Implementation and 3D Art. U-tad 2026.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23E87A1E'/%3E%3Cpath d='M9 24V8h4l6 9V8h4v16h-4l-6-9v9z' fill='%23fff'/%3E%3C/svg%3E">
+<!--
+  ZERO external dependencies: system fonts + inline SVG only.
+  Works on GitHub Pages and behind restricted networks (e.g. mainland China).
+  EDIT HERE: search for "TODO" to find every placeholder. All paths are relative.
+-->
+<style>
+:root{--bg:#FAFAFA;--card:#fff;--line:#E5E7EB;--ink:#111827;--mute:#5b6472;--acc:#D97706;--acc2:#E87A1E;--dark:#16181d;
+--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans)}
+h1,h2,h3{line-height:1.15;margin:0 0 .5em;letter-spacing:-.02em}
+h1{font-size:clamp(2.6rem,8vw,5.5rem);font-weight:800}h2{font-size:clamp(1.6rem,3.5vw,2.2rem)}h3{font-size:1.15rem}
+p{margin:0 0 1em;max-width:68ch}a{color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.mono{font-family:var(--mono);font-size:.82rem;color:var(--acc)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+section.blk{padding:56px 0}
+/* nav */
+header{position:fixed;inset:0 0 auto;z-index:20;background:rgba(250,250,250,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:16px;height:60px}
+.brand{font-weight:800;text-decoration:none;white-space:nowrap}
+nav{display:flex;gap:4px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
+nav button{border:0;background:none;font:600 .9rem var(--sans);padding:8px 12px;border-radius:8px;cursor:pointer;color:var(--mute);white-space:nowrap}
+nav button:hover{color:var(--ink)}nav button[aria-current=page]{color:#fff;background:var(--ink)}
+main{padding-top:60px}.view[hidden]{display:none}
+/* hero */
+.hero{padding:72px 0 40px}
+.rot{display:inline-block;color:var(--acc2);min-width:2ch}
+.hero .bar{display:inline-block;width:.06em;height:.8em;background:var(--ink);margin:0 .18em;vertical-align:-.04em}
+.lead{font-size:1.2rem;color:var(--mute)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btn{display:inline-block;border:1px solid var(--ink);background:var(--ink);color:#fff;padding:10px 18px;border-radius:8px;font:600 .92rem var(--sans);cursor:pointer;text-decoration:none}
+.btn.ghost{background:none;color:var(--ink)}.btn:hover{background:var(--acc);border-color:var(--acc);color:#fff}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);background:var(--card);border-radius:12px;margin-top:36px}
+.stats div{padding:20px;border-right:1px solid var(--line)}.stats div:last-child{border:0}
+.stats b{display:block;font-size:2rem;color:var(--acc);font-family:var(--mono)}.stats span{color:var(--mute);font-size:.9rem}
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.card .bd{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card p{margin:0;color:var(--mute);font-size:.95rem}
+.tag{display:inline-block;font:.75rem var(--mono);color:var(--acc);border:1px solid #f3d9b0;background:#FFF8EC;border-radius:99px;padding:2px 9px;margin:2px 4px 2px 0}
+.card .btn{align-self:flex-start;margin-top:auto}
+/* media slots */
+.slot{position:relative;background:#F3F4F6;border:2px dashed #cfd4dc;border-radius:8px;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;width:100%;min-height:90px}
+.slot span{padding:10px;font-size:.8rem;color:var(--mute)}.slot b{display:block;color:var(--acc);font-family:var(--mono);word-break:break-all}.slot small{font-family:var(--mono)}
+.slot.ok{border:0;background:none;cursor:zoom-in}.slot img{width:100%;height:100%;object-fit:cover;display:block}
+.card .slot{border-radius:0;border-width:0 0 2px}
+.cap{font-size:.8rem;color:var(--mute);margin:6px 0 0}
+/* reel + skills */
+.reel{background:var(--dark);color:#f5f5f5}.reel p{color:#b9bfca}.reel .slot{background:#22252c;border-color:#444a55}.reel .slot span{color:#9aa1ad}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.cols .card{padding:22px}ul.chk{margin:0;padding-left:18px}ul.chk li{margin:6px 0}
+/* case studies */
+.cs{display:grid;grid-template-columns:230px 1fr;gap:28px;padding:36px 0}
+.side{position:sticky;top:76px;align-self:start;display:flex;flex-direction:column;gap:6px}
+.side button{text-align:left;border:1px solid var(--line);background:var(--card);padding:10px 12px;border-radius:8px;font:600 .88rem var(--sans);cursor:pointer}
+.side button[aria-pressed=true]{border-color:var(--acc);background:#FFF8EC;color:var(--acc)}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:14px;margin:16px 0}
+.meta small{display:block;color:var(--mute)}
+.media{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:18px 0}
+.ba{position:relative;border-radius:8px;overflow:hidden;margin:18px 0;border:1px solid var(--line)}
+.ba .top{position:absolute;inset:0}.ba .slot{height:100%;border-radius:0}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba .knob{position:absolute;top:0;bottom:0;width:3px;background:var(--acc2);pointer-events:none}
+.ba em{position:absolute;top:8px;font:.75rem var(--mono);background:#fff;padding:2px 8px;border-radius:6px;pointer-events:none}
+/* docs */
+.docs{display:grid;grid-template-columns:320px 1fr;gap:22px}
+.dl{display:flex;flex-direction:column;gap:6px}
+.dl button{text-align:left;border:1px solid var(--line);background:var(--card);padding:10px 12px;border-radius:8px;cursor:pointer;font:inherit}
+.dl button small{display:block;color:var(--mute)}.dl button[aria-pressed=true]{border-color:var(--acc);background:#FFF8EC}
+.viewer{border:1px solid var(--line);border-radius:10px;background:var(--card);overflow:hidden}
+.viewer iframe{width:100%;height:70vh;border:0;display:block}.viewer .tb{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--line)}
+.badge{display:inline-block;background:var(--acc);color:#fff;font:700 .85rem var(--mono);padding:4px 10px;border-radius:6px}
+/* timeline + pre */
+.tl{border-left:2px solid var(--line);margin:0;padding:0 0 0 18px;list-style:none}.tl li{margin:0 0 16px;position:relative}
+.tl li:before{content:"";position:absolute;left:-25px;top:8px;width:10px;height:10px;border-radius:50%;background:var(--acc2)}
+pre{background:var(--dark);color:#e6e6e6;padding:16px;border-radius:10px;overflow:auto;font:.82rem/1.5 var(--mono)}
+/* lightbox / modal / toast */
+.ov{position:fixed;inset:0;background:rgba(10,10,12,.88);z-index:50;display:none;align-items:center;justify-content:center}.ov.on{display:flex}
+#lb .stage{width:92vw;height:82vh;overflow:hidden;cursor:grab;touch-action:none}#lb img{max-width:none;transform-origin:0 0;user-select:none;-webkit-user-drag:none}
+#lb .ctl{position:absolute;top:14px;right:14px;display:flex;gap:6px}
+.ctl button{width:40px;height:40px;border-radius:8px;border:0;background:#fff;font:700 1.1rem var(--sans);cursor:pointer}
+.modal{background:#fff;border-radius:14px;max-width:560px;width:92vw;max-height:84vh;overflow:auto;padding:22px}
+.modal label{display:flex;gap:10px;align-items:flex-start;padding:5px 0;font:.85rem var(--mono)}.modal label.done{color:#15803d}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:8px;z-index:60;opacity:0;pointer-events:none;transition:opacity .2s}#toast.on{opacity:1}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mute);font-size:.9rem;margin-top:40px}
+.fab{position:fixed;right:16px;bottom:16px;z-index:30;background:#fff;border:1px solid var(--acc);color:var(--acc);font:600 .85rem var(--sans);padding:9px 14px;border-radius:99px;cursor:pointer}
+@media(max-width:820px){.stats{grid-template-columns:1fr 1fr}.stats div:nth-child(2){border-right:0}.stats div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+.cols,.docs,.cs{grid-template-columns:1fr}.side{position:static;flex-direction:row;overflow-x:auto}.side button{white-space:nowrap}.brand{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="#home" data-go="home">Natalia Ushenko</a>
+  <nav aria-label="Main">
+    <button data-go="home">Home</button><button data-go="portfolio">Portfolio</button>
+    <button data-go="cases">Case Studies &amp; Reel</button><button data-go="docs">TFG Research &amp; Docs</button>
+    <button data-go="bio">Biography &amp; Contact</button>
+  </nav>
+</div></header>
+
+<main>
+<!-- ============ 1. HOME ============ -->
+<div class="view" id="v-home"><div class="wrap">
+  <section class="hero">
+    <p class="mono">Level Designer · Game Designer · Technical Designer</p>
+    <h1><span class="rot" id="rot">Level</span><span class="bar"></span>Design</h1>
+    <p class="lead">I design spaces that teach players where to go without telling them. Interactive Product Design graduate from U-tad (2026) with an Honors distinction (9.6) in Advanced Level Design and a thesis on spatial guidance in open worlds (9.3/10), working in Unity, Unreal, Maya and Substance Painter.</p>
+    <div class="btns"><button class="btn" data-go="portfolio">View portfolio</button><a class="btn ghost" href="./assets/docs/Natalia_Ushenko_CV.pdf" download>Download CV</a></div>
+    <div class="stats">
+      <div><b>8+</b><span>Projects</span></div><div><b>5+</b><span>Level Blockouts</span></div>
+      <div><b>2</b><span>Game Engines</span></div><div><b>9.6</b><span>Honors, Advanced Level Design</span></div>
+    </div>
+  </section>
+  <section class="blk"><h2>Featured projects</h2><div class="grid" id="featured"></div></section>
+</div>
+<section class="reel blk"><div class="wrap">
+  <h2>Level Design Reel / Flythroughs</h2>
+  <p>Blockouts, flythroughs and final-art passes in one place. Self-hosted media only, so it plays on any network.</p>
+  <div id="reel"></div>
+</div></section>
+<div class="wrap"><section class="blk"><h2>Skills</h2><div class="cols">
+  <div class="card"><h3>Design &amp; Spatial Architecture</h3><ul class="chk">
+    <li>Level flow, pacing and encounter rhythm</li><li>Blockout and greyboxing from 2D layouts</li><li>Sightlines, landmarks and player guidance</li>
+    <li>Combat spaces: chokepoints, cover, flanking routes</li><li>Dungeon and puzzle structure (keys, locks, shortcuts)</li><li>Game Design Documents, Level Design Documents, pitch docs</li></ul></div>
+  <div class="card"><h3>Technical &amp; 3D Environment Pipeline</h3><ul class="chk">
+    <li>Unity (C#, ProBuilder) and Unreal Engine (Blueprints, Behavior Trees)</li><li>Autodesk Maya: props and modular architecture</li><li>Adobe Substance Painter: PBR texturing</li>
+    <li>Enemy AI: patrols, detection cones, alert states</li><li>Data-driven balancing in Unity and Excel</li><li>UI/UX: HUD and screen flow</li></ul></div>
+</div></section></div></div>
+
+<!-- ============ 2. PORTFOLIO ============ -->
+<div class="view" id="v-portfolio" hidden><div class="wrap"><section class="blk">
+  <h2>Portfolio</h2>
+  <div class="btns" id="filters" style="margin:0 0 22px"></div>
+  <div class="grid" id="gallery"></div>
+</section></div></div>
+
+<!-- ============ 3. CASE STUDIES ============ -->
+<div class="view" id="v-cases" hidden><div class="wrap"><div class="cs">
+  <div class="side" id="csNav" role="group" aria-label="Choose case study"></div>
+  <article id="csBody"></article>
+</div></div></div>
+
+<!-- ============ 4. TFG & DOCS ============ -->
+<div class="view" id="v-docs" hidden><div class="wrap">
+  <section class="blk">
+    <span class="badge">9.3/10 · Undergraduate Thesis</span>
+    <h2 style="margin-top:12px">Guidance in Level Design: How Visual &amp; Spatial Elements Guide Players in Open World Games</h2>
+    <p class="mono">Undergraduate thesis · U-tad 2026</p>
+    <p>The thesis asks how an open world can guide players with space, light and composition instead of intrusive HUD markers. It combines two frameworks: Kevin Lynch's urban legibility (paths, edges, districts, nodes, landmarks) and Donald Norman's affordances and signifiers.</p>
+    <div class="grid" style="margin:22px 0">
+      <div class="card"><div class="bd"><h3>The Legend of Zelda: Breath of the Wild</h3><p>Landmark hierarchy, the rule of triangles and long sightlines.</p></div></div>
+      <div class="card"><div class="bd"><h3>Elden Ring</h3><p>Guidance through lighting, architectural composition, the golden grace and points of visual attraction.</p></div></div>
+      <div class="card"><div class="bd"><h3>Ghost of Tsushima</h3><p>Diegetic guidance: the guiding wind, foxes, smoke and chromatic foliage contrast.</p></div></div>
+    </div>
+    <p>The comparative study is backed by empirical playtests with players across the three references.</p>
+    <div style="max-width:720px">__TFG__</div>
+  </section>
+  <section class="blk" style="padding-top:0"><h2>Document archive</h2>
+    <div class="docs"><div class="dl" id="dl"></div>
+      <div class="viewer"><div class="tb"><strong id="dTitle">Select a document</strong><a class="btn" id="dDown" href="#" download>Download PDF</a></div>
+        <iframe id="dFrame" title="PDF viewer" src="about:blank"></iframe></div></div>
+    <p class="cap">If the viewer is blank, the PDF is not uploaded yet or your browser blocks embedded PDFs. Use the download button.</p>
+  </section>
+</div></div>
+
+<!-- ============ 5. BIO & CONTACT ============ -->
+<div class="view" id="v-bio" hidden><div class="wrap"><section class="blk">
+  <div class="cols">
+    <div><h2>Biography</h2>
+      <p>I am Natalia Ushenko Levdikova, a Level and Game Designer with a technical and 3D background. I graduated in Interactive Product Design from U-tad in 2026. I plan spaces on paper, build them in Unity or Unreal, and take them to final art when a project needs it.</p>
+      <h3>Education</h3><p><strong>U-tad</strong>, Degree in Interactive Product Design (2026). Thesis graded 9.3/10. Honors distinction (9.6) in Advanced Level Design. <span class="mono">[TODO: añadir años exactos]</span></p>
+      <h3>Contact</h3>
+      <div class="btns" id="links"></div></div>
+    <div><h2>Timeline</h2><ol class="tl">
+      <li><strong>Boberfield</strong> (team project), 2026<br><small>Lead Level Designer, Enemy Design, 3D Environment Art</small></li>
+      <li><strong>TFG: Guidance in Level Design</strong>, 2026</li>
+      <li><strong>Chamartín Station for Battlefield 2042</strong> <span class="mono">[TODO: año]</span></li>
+      <li><strong>Antpocalypse</strong> <span class="mono">[TODO: año]</span></li>
+      <li><strong>Zelda: Ice Ruins dungeon</strong> <span class="mono">[TODO: año]</span></li>
+      <li><strong>Enemy AI Patrol, Troop Simulator, Fight Game, Dream Keepers, Hermes Go!</strong> <span class="mono">[TODO: año]</span></li></ol></div>
+  </div>
+  <h2 style="margin-top:40px">GitHub Pages folder structure</h2>
+<pre>portfolio/
+├── index.html
+└── assets/
+    ├── img/    boberfield-gameplay.gif, chamartin-greybox.jpg, zelda-floor1.png ...
+    ├── docs/   Boberfield_Pitch_Doc.pdf, TFG_Guidance_in_Level_Design.pdf ...
+    └── games/fight-game/   Unity WebGL build (index.html, Build/, TemplateData/)
+Steps: push to a repo, then Settings → Pages → Deploy from branch (main, / root).
+Keep file names exactly as listed (case-sensitive on GitHub Pages).</pre>
+  <h2 style="margin-top:32px">Pending files checklist</h2>
+  <button class="btn" id="openChk">Open checklist</button>
+</section></div></div>
+</main>
+
+<footer><div class="wrap">© 2026 Natalia Ushenko Levdikova. Built with plain HTML, CSS and JS: no external requests.</div></footer>
+<button class="fab" id="fab">Pending files</button>
+
+<div class="ov" id="lb" role="dialog" aria-label="Image viewer"><div class="ctl"><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">−</button><button id="zr" aria-label="Reset">1:1</button><button id="zx" aria-label="Close">✕</button></div><div class="stage" id="stage"><img id="lbImg" alt=""></div></div>
+<div class="ov" id="chk" role="dialog" aria-label="Pending files"><div class="modal"><div class="btns" style="justify-content:space-between;margin:0 0 8px"><h3 style="margin:0">Files to upload before pushing</h3><button class="btn ghost" id="chkX">Close</button></div><p class="cap" id="chkSum"></p><div id="chkList"></div></div></div>
+<div id="toast" role="status"></div>
+
+<script>
+/* ===================== EDITABLE CONTENT ===================== */
+const EMAIL = "[TODO: añadir email real]";
+const LINKS = { LinkedIn:"[TODO: añadir URL real]", GitHub:"[TODO: añadir URL real]", ArtStation:"[TODO: añadir URL real]", "Itch.io":"[TODO: añadir URL real]" };
+const CV = "./assets/docs/Natalia_Ushenko_CV.pdf";
+const IMG = "./assets/img/", DOC = "./assets/docs/";
+
+const CATS = { ld:"Level Design", sys:"Systems & Combat", pz:"Puzzle & Game Design" };
+const P = [
+ { id:"boberfield", t:"Boberfield", y:"2026", cat:["ld","pz"], thumb:["boberfield-gameplay.gif","1280×720"],
+   role:"Lead Level Designer, Enemy Design & 3D Environment Artist", tools:"Unity, C#, Maya, Substance Painter", type:"Team project",
+   sum:"An action, stealth and puzzle game built on the core mechanic Stress & Swap: the player manages the character's stress level and tactically swaps position or state to beat encounters and environmental hazards.",
+   pts:["Designed the full spatial flow, from paper 2D layouts to a Unity blockout.","Paced enemy encounters and calibrated sightlines so the Swap is the rewarded choice.","Modelled props and modular architecture in Maya, with full PBR texturing in Substance Painter."],
+   doc:"Boberfield_Pitch_Doc.pdf", imgs:[["boberfield-gameplay.gif","1280×720","Gameplay"],["boberfield-2d-layout.jpg","1600×900","2D layout"],["boberfield-3d-assets.jpg","1600×900","3D assets"]] },
+ { id:"chamartin", t:"Chamartín Station · Battlefield 2042", y:"[TODO: year]", cat:["ld"], thumb:["chamartin-greybox.jpg","1600×900"],
+   role:"Level Designer", tools:"Unity (ProBuilder)", type:"Level design & blockout",
+   sum:"A playable adaptation of Madrid-Chamartín railway station as a multiplayer tactical map for Battlefield 2042.",
+   pts:["Adapted real photo references of the station to FPS combat metrics.","Drew 2D game-flow plans: cover zones, chokepoints and flanking routes.","Iteration: initial scale problems in Unity and overly claustrophobic zones led me to rework platform proportions, elevated walkways and firing lines."],
+   doc:"Chamartin_BF2042_LDD.pdf", ba:["chamartin-2d-plan.jpg","chamartin-greybox.jpg"], imgs:[] },
+ { id:"antpocalypse", t:"Antpocalypse: Invasion of the Slime Planet", y:"[TODO: year]", cat:["ld"], thumb:["antpocalypse-biomes.jpg","1600×900"],
+   role:"Level Designer & Worldbuilder", tools:"Unity", type:"Team project",
+   sum:"A platforming, exploration and action game across planetary biomes, where the player uses the unique abilities of different Slime types to cross the environment.",
+   pts:["Designed three themed levels (Jungle, Tundra and Volcano), each built around the mechanics of a different Slime.","Iteration: organic terrain was too large and empty at first. I compacted landmarks and improved navigation pacing."],
+   doc:"Antpocalypse_GDD.pdf", imgs:[["antpocalypse-biomes.jpg","1600×900","Biomes in Unity"]] },
+ { id:"zelda", t:"Zelda: A Link Between Worlds · Ice Ruins", y:"[TODO: year]", cat:["pz","ld"], thumb:["zelda-floor1.png","2400×1800"],
+   role:"Level & Puzzle Designer (dungeon analysis and design)", tools:"Top-down mapping, flow diagrams", type:"Dungeon design",
+   sum:"A structural reconstruction of a multi-level vertical dungeon inspired by Ice Ruins.",
+   pts:["Combined the 2D Wall Merge mechanic with icy-surface physics, level changes and vertical navigation puzzles.","Mapped 3 interconnected floors with key and lock flow diagrams, unlockable shortcuts and non-linear progression.","Click any floor plan to open the zoom viewer."],
+   doc:"Zelda_Ice_Ruins_Dungeon_Design.pdf", imgs:[["zelda-floor1.png","2400×1800","Floor 1"],["zelda-floor2.png","2400×1800","Floor 2"],["zelda-floor3.png","2400×1800","Floor 3"]] },
+ { id:"systems", t:"Enemy AI Patrol & Troop Simulator", y:"[TODO: year]", cat:["sys"], thumb:null,
+   role:"Technical Level & Systems Designer", tools:"Unreal Engine (Blueprints, Behavior Trees), Unity, Excel", type:"Two sub-projects",
+   sum:"Two technical projects: encounter AI in Unreal and numeric combat balancing in Unity.",
+   pts:["A. Enemy AI Patrol (Unreal): Blueprints and Behavior Trees for dynamic patrols, detection cones, alert and search states, and cover.","B. Troop Simulator (Unity + Excel): data-driven design for troop combat, stats, counters and progression curves."],
+   doc:"AI_Patrol_Systems_Doc.pdf", doc2:"Troop_Simulator_Balance.pdf", imgs:[] },
+ { id:"fightgame", t:"Fight Game (playable)", y:"[TODO: year]", cat:["sys"], thumb:["fightgame-gameplay.gif","1280×720"],
+   role:"Game Designer, Systems & UI/UX", tools:"Unity, C#", type:"Playable 2D fighting game",
+   sum:"A 2D fighting game built in Unity that you can play right here in the browser.",
+   pts:["Combat system built around character states, hitboxes and frame data.","Combat HUD: health bars, round counter and visual feedback on hits.","[TODO: añadir 1-2 decisiones de diseño o iteraciones, por ejemplo sobre balance o sensación de combate]"],
+   play:true, controls:"Controls: [TODO: añadir controles].", imgs:[["fightgame-hud.png","1600×900","Combat HUD"]] },
+ { id:"games", t:"Dream Keepers & Hermes Go!", y:"[TODO: year]", cat:["sys","pz"], thumb:null,
+   role:"Game Designer, UI/UX & Systems", tools:"Unity", type:"Two game design projects",
+   sum:"Two projects on progression, systems and UX.",
+   pts:["Dream Keepers: narrative systems and Dream Weaving mechanics with roguelite progression and core loops.","Hermes Go!: agile game systems, core loops and UI/UX screen flow."],
+   doc:"Dream_Keepers_GDD.pdf", doc2:"Hermes_Go_GDD.pdf", imgs:[] }
+];
+const DOCS = [
+ ["Boberfield_Pitch_Doc.pdf","Boberfield: Pitch Doc","Pitch"],["Chamartin_BF2042_LDD.pdf","Chamartín BF2042: Level Design Document","LDD"],
+ ["Antpocalypse_GDD.pdf","Antpocalypse: Game Design Document","GDD"],["Zelda_Ice_Ruins_Dungeon_Design.pdf","Ice Ruins: Dungeon Design","Design doc"],
+ ["AI_Patrol_Systems_Doc.pdf","Enemy AI Patrol: Systems Doc","Systems"],["Troop_Simulator_Balance.pdf","Troop Simulator: Balance","Systems"],
+ ["Dream_Keepers_GDD.pdf","Dream Keepers: Game Design Document","GDD"],["Hermes_Go_GDD.pdf","Hermes Go!: Game Design Document","GDD"],
+ ["TFG_Guidance_in_Level_Design.pdf","Thesis: Guidance in Level Design","TFG (9.3/10)"],["Natalia_Ushenko_CV.pdf","Curriculum Vitae","CV"]
+];
+const EXTRA_IMGS = [["reel-flythrough.gif","1280×720"],["tfg-diagram.png","1600×900"],["profile.jpg","800×800"]];
+
+/* ===================== HELPERS ===================== */
+const $ = (s,r=document)=>r.querySelector(s), $$ = (s,r=document)=>[...r.querySelectorAll(s)];
+const slot = (f,d,c="")=>`<div class="slot ${c}" data-f="${f}" data-d="${d}"></div>`;
+const tags = a=>a.map(c=>`<span class="tag">${CATS[c]}</span>`).join("");
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),2200)}
+/* Media slots: load ./assets/img/<file>; if missing, show a labelled placeholder */
+function hydrate(root=document){$$(".slot:not([data-h])",root).forEach(el=>{
+  el.dataset.h=1;const f=el.dataset.f,d=el.dataset.d,[w,h]=d.split("×");el.style.aspectRatio=w+"/"+h;
+  const im=new Image();im.alt=f;im.onload=()=>{el.classList.add("ok");el.innerHTML="";el.append(im);el.dataset.ok=1};
+  im.onerror=()=>{el.innerHTML=`<span><b>[PENDING MEDIA: ${f}]</b><small>${d} px · ${IMG}</small></span>`};
+  im.src=IMG+f})}
+function card(p){return `<div class="card">${p.thumb?slot(p.thumb[0],"1600×900"):slot("placeholder-"+p.id+".jpg","1600×900")}
+  <div class="bd"><div>${tags(p.cat)}</div><h3>${p.t}</h3><p>${p.role}</p><p class="mono">${p.tools}</p><button class="btn ghost" data-case="${p.id}">Read case study</button></div></div>`}
+
+/* ===================== RENDER ===================== */
+$("#featured").innerHTML=["boberfield","chamartin","zelda"].map(i=>card(P.find(p=>p.id===i))).join("");
+$("#reel").innerHTML=slot("reel-flythrough.gif","1280×720");
+$("#filters").innerHTML=[["all","All Projects"],...Object.entries(CATS)].map(([k,v],i)=>`<button class="btn ${i?'ghost':''}" data-f="${k}" aria-pressed="${!i}">${v}</button>`).join("");
+function gallery(f){$("#gallery").innerHTML=P.filter(p=>f==="all"||p.cat.includes(f)).map(card).join("");hydrate($("#gallery"))}
+$("#filters").onclick=e=>{const b=e.target.closest("button");if(!b)return;$$("#filters button").forEach(x=>{x.classList.toggle("ghost",x!==b);x.setAttribute("aria-pressed",x===b)});gallery(b.dataset.f)};
+gallery("all");
+$("#v-docs").innerHTML=$("#v-docs").innerHTML.replace("__TFG__",slot("tfg-diagram.png","1600×900")+'<p class="cap">Diagram of the thesis framework.</p>');
+$("#dl").innerHTML=DOCS.map(d=>`<button data-doc="${d[0]}" aria-pressed="false"><strong>${d[1]}</strong><small>${d[2]}</small></button>`).join("");
+$("#links").innerHTML=`<button class="btn" id="copyMail">Copy email</button>`+Object.entries(LINKS).map(([k,v])=>`<a class="btn ghost" href="${v}" target="_blank" rel="noopener" data-todo="${/TODO/.test(v)}">${k}</a>`).join("")+`<a class="btn ghost" href="${CV}" download>CV (PDF)</a>`;
+hydrate($("#v-home")); hydrate($("#v-docs"));
+
+/* Case studies */
+$("#csNav").innerHTML=P.map(p=>`<button data-pick="${p.id}" aria-pressed="false">${p.t}</button>`).join("");
+/* Playable Unity WebGL build: loaded only when the visitor clicks Play */
+function playBox(p){return `<h3>Playable build</h3><div class="game" id="game"><button class="btn" id="playBtn">▶ Play in browser</button>
+ <p class="cap">${p.controls} Click inside the game first so it receives keyboard input. Best on desktop. If it does not start, the build is not uploaded yet: place the Unity WebGL export in <span class="mono">./assets/games/fight-game/</span> (with its index.html).</p></div>`}
+function pick(id){const p=P.find(x=>x.id===id)||P[0];
+  $$("#csNav button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.pick===p.id));
+  const ba=p.ba?`<h3>Before / After</h3><div class="ba" id="ba" style="aspect-ratio:16/9">
+    <div class="slot-wrap" style="position:absolute;inset:0">${slot(p.ba[1],"1600×900")}</div>
+    <div class="top" id="baTop" style="clip-path:inset(0 50% 0 0)">${slot(p.ba[0],"1600×900")}</div>
+    <div class="knob" id="baK" style="left:50%"></div><em style="left:8px">2D plan</em><em style="right:8px">Greybox in Unity</em>
+    <input type="range" min="0" max="100" value="50" aria-label="Compare before and after" id="baR"></div>`:"";
+  $("#csBody").innerHTML=`<div>${tags(p.cat)}</div><h2>${p.t}</h2><p class="lead" style="font-size:1.05rem">${p.sum}</p>
+   <div class="meta"><div><small>Role</small>${p.role}</div><div><small>Tools</small>${p.tools}</div><div><small>Type</small>${p.type}</div><div><small>Year</small>${p.y}</div></div>
+   <h3>Process &amp; iteration</h3><ul class="chk">${p.pts.map(x=>`<li>${x}</li>`).join("")}</ul>${ba}${p.play?playBox(p):""}
+   ${p.imgs.length?`<div class="media">${p.imgs.map(i=>`<figure style="margin:0">${slot(i[0],i[1])}<figcaption class="cap">${i[2]}</figcaption></figure>`).join("")}</div>`:""}
+   <div class="btns">${p.doc?`<button class="btn" data-doc-go="${p.doc}">Open document</button>`:""}${p.doc2?`<button class="btn ghost" data-doc-go="${p.doc2}">Open second document</button>`:""}</div>`;
+  hydrate($("#csBody"));
+  const r=$("#baR");if(r)r.oninput=()=>{$("#baTop").style.clipPath=`inset(0 ${100-r.value}% 0 0)`;$("#baK").style.left=r.value+"%"}}
+pick("boberfield");
+
+/* Docs viewer */
+function openDoc(f){const d=DOCS.find(x=>x[0]===f);if(!d)return;
+  $$("#dl button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.doc===f));
+  $("#dTitle").textContent=d[1];$("#dDown").href=DOC+f;$("#dFrame").src=DOC+f}
+
+/* ===================== ROUTER ===================== */
+const VIEWS=["home","portfolio","cases","docs","bio"];
+function go(v){if(!VIEWS.includes(v))v="home";
+  VIEWS.forEach(x=>{$("#v-"+x).hidden=x!==v});
+  $$("nav button").forEach(b=>b.toggleAttribute("aria-current",b.dataset.go===v)||b.removeAttribute("aria-current"));
+  $$("nav button").forEach(b=>{if(b.dataset.go===v)b.setAttribute("aria-current","page")});
+  if(location.hash!=="#"+v)history.replaceState(null,"","#"+v);scrollTo(0,0);hydrate()}
+document.addEventListener("click",e=>{
+  const t=e.target;let n;
+  if(n=t.closest("[data-go]")){e.preventDefault();go(n.dataset.go)}
+  else if(n=t.closest("[data-case]")){go("cases");pick(n.dataset.case)}
+  else if(n=t.closest("[data-pick]"))pick(n.dataset.pick);
+  else if(n=t.closest("[data-doc]"))openDoc(n.dataset.doc);
+  else if(n=t.closest("[data-doc-go]")){go("docs");openDoc(n.dataset.docGo)}
+  else if(n=t.closest("[data-todo=true]")){e.preventDefault();toast("Add this link in the LINKS object (index.html)")}
+  else if(n=t.closest(".slot.ok"))lightbox(n.querySelector("img").src);
+  else if(t.id==="playBtn"){$("#game").innerHTML=`<iframe src="./assets/games/fight-game/index.html" title="Fight Game" allowfullscreen allow="fullscreen; gamepad" style="width:100%;aspect-ratio:16/9;border:1px solid var(--line);border-radius:10px;background:#000"></iframe><div class="btns"><button class="btn ghost" id="fsBtn">Fullscreen</button></div>`}
+  else if(t.id==="fsBtn"){$("#game iframe").requestFullscreen?.()}
+  else if(t.id==="copyMail"){navigator.clipboard?.writeText(EMAIL).then(()=>toast("Email copied"),()=>toast(EMAIL))||toast(EMAIL)}
+});
+addEventListener("hashchange",()=>go(location.hash.slice(1)));
+go(location.hash.slice(1)||"home");
+
+/* Rotating headline (Level | Design) */
+const words=["Level","Game","Technical"];let wi=0;
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches)setInterval(()=>{wi=(wi+1)%3;$("#rot").textContent=words[wi]},2400);
+
+/* ===================== LIGHTBOX (zoom + pan) ===================== */
+let sc=1,tx=0,ty=0;const img=$("#lbImg"),stage=$("#stage");
+const apply=()=>img.style.transform=`translate(${tx}px,${ty}px) scale(${sc})`;
+function lightbox(src){img.src=src;img.onload=()=>{sc=Math.min(stage.clientWidth/img.naturalWidth,stage.clientHeight/img.naturalHeight,1);tx=ty=0;apply()};$("#lb").classList.add("on")}
+const zoom=k=>{sc=Math.max(.1,Math.min(8,sc*k));apply()};
+$("#zi").onclick=()=>zoom(1.3);$("#zo").onclick=()=>zoom(1/1.3);$("#zr").onclick=()=>{sc=1;tx=ty=0;apply()};$("#zx").onclick=()=>$("#lb").classList.remove("on");
+stage.addEventListener("wheel",e=>{e.preventDefault();zoom(e.deltaY<0?1.15:1/1.15)},{passive:false});
+let drag=null;stage.onpointerdown=e=>{drag=[e.clientX-tx,e.clientY-ty];stage.setPointerCapture(e.pointerId)};
+stage.onpointermove=e=>{if(drag){tx=e.clientX-drag[0];ty=e.clientY-drag[1];apply()}};stage.onpointerup=()=>drag=null;
+addEventListener("keydown",e=>{if(e.key==="Escape"){$("#lb").classList.remove("on");$("#chk").classList.remove("on")}});
+
+/* ===================== PENDING FILES CHECKLIST ===================== */
+function pending(){const imgs=new Set();P.forEach(p=>{if(p.thumb)imgs.add(p.thumb[0]);p.imgs.forEach(i=>imgs.add(i[0]));if(p.ba)p.ba.forEach(i=>imgs.add(i))});
+  EXTRA_IMGS.forEach(i=>imgs.add(i[0]));return [...[...imgs].map(f=>[IMG,f,1]),...DOCS.map(d=>[DOC,d[0],0]),["./assets/games/","fight-game/index.html",0]]}
+function openChk(){const L=pending();let saved={};try{saved=JSON.parse(localStorage.getItem("chk")||"{}")}catch(e){}
+  $("#chkList").innerHTML=L.map(([d,f,isImg])=>`<label data-f="${f}" data-img="${isImg}"><input type="checkbox" ${saved[f]?"checked":""}> ${d}${f}</label>`).join("");
+  $("#chk").classList.add("on");
+  $$("#chkList label").forEach(l=>{const cb=l.firstElementChild;
+    const mark=()=>{l.classList.toggle("done",cb.checked);upd()};
+    cb.onchange=()=>{saved[l.dataset.f]=cb.checked;try{localStorage.setItem("chk",JSON.stringify(saved))}catch(e){}mark()};
+    if(l.dataset.img==="1"){const t=new Image();t.onload=()=>{cb.checked=true;mark()};t.src=IMG+l.dataset.f}mark()});
+  function upd(){const n=$$("#chkList input:checked").length;$("#chkSum").textContent=`${n} of ${L.length} files ready. Images are detected automatically; tick PDFs by hand.`}}
+$("#openChk").onclick=$("#fab").onclick=openChk;$("#chkX").onclick=()=>$("#chk").classList.remove("on");
+</script>
+</body>
+</html>
