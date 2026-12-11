@@ -84,6 +84,14 @@ main{padding-top:60px}.view[hidden]{display:none}
 .tl{border-left:2px solid var(--line);margin:0;padding:0 0 0 18px;list-style:none}.tl li{margin:0 0 16px;position:relative}
 .tl li:before{content:"";position:absolute;left:-25px;top:8px;width:10px;height:10px;border-radius:50%;background:var(--acc2)}
 pre{background:var(--dark);color:#e6e6e6;padding:16px;border-radius:10px;overflow:auto;font:.82rem/1.5 var(--mono)}
+/* Elden Ring calculator */
+.calc .sel{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:12px 0 16px}
+.calc label{display:flex;flex-direction:column;gap:4px;font:600 .8rem var(--mono);color:var(--mute)}
+.calc select{font:500 .95rem var(--sans);padding:9px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);width:100%}
+.big{font:800 2.4rem var(--mono);color:var(--acc);line-height:1.1}.big small{font:500 .85rem var(--sans);color:var(--mute)}
+.bar{height:10px;background:#F3F4F6;border-radius:6px;overflow:hidden;margin:10px 0}.bar i{display:block;height:100%;background:var(--acc2)}
+.tw{overflow-x:auto}.calc table{width:100%;border-collapse:collapse;font-size:.85rem}.calc th,.calc td{text-align:right;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}.calc th:first-child,.calc td:first-child{text-align:left}
+.st{font:700 .75rem var(--mono);padding:2px 8px;border-radius:6px}.st.dead{background:#fee2e2;color:#b91c1c}.st.alive{background:#dcfce7;color:#15803d}
 /* lightbox / modal / toast */
 .ov{position:fixed;inset:0;background:rgba(10,10,12,.88);z-index:50;display:none;align-items:center;justify-content:center}.ov.on{display:flex}
 #lb .stage{width:92vw;height:82vh;overflow:hidden;cursor:grab;touch-action:none}#lb img{max-width:none;transform-origin:0 0;user-select:none;-webkit-user-drag:none}
@@ -188,7 +196,7 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mute);font-si
       <li><strong>Chamartín Station for Battlefield 2042</strong> <span class="mono">[TODO: año]</span></li>
       <li><strong>Antpocalypse</strong> <span class="mono">[TODO: año]</span></li>
       <li><strong>Zelda: Ice Ruins dungeon</strong> <span class="mono">[TODO: año]</span></li>
-      <li><strong>Enemy AI Patrol, Troop Simulator, Fight Game, Dream Keepers, Hermes Go!</strong> <span class="mono">[TODO: año]</span></li></ol></div>
+      <li><strong>Enemy AI Patrol, Troop Simulator, Fight Game, Hermes Go!, Dream Keepers, Elden Ring Damage Calculator</strong> <span class="mono">[TODO: año]</span></li></ol></div>
   </div>
   <h2 style="margin-top:40px">GitHub Pages folder structure</h2>
 <pre>portfolio/
@@ -196,7 +204,7 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mute);font-si
 └── assets/
     ├── img/    boberfield-gameplay.gif, chamartin-greybox.jpg, zelda-floor1.png ...
     ├── docs/   Boberfield_Pitch_Doc.pdf, TFG_Guidance_in_Level_Design.pdf ...
-    └── games/fight-game/   Unity WebGL build (index.html, Build/, TemplateData/)
+    └── games/   fight-game/, troop-simulator/, hermes-go/  (each one a Unity WebGL build: index.html, Build/, TemplateData/)
 Steps: push to a repo, then Settings → Pages → Deploy from branch (main, / root).
 Keep file names exactly as listed (case-sensitive on GitHub Pages).</pre>
   <h2 style="margin-top:32px">Pending files checklist</h2>
@@ -218,7 +226,7 @@ const LINKS = { LinkedIn:"[TODO: añadir URL real]", GitHub:"[TODO: añadir URL 
 const CV = "./assets/docs/Natalia_Ushenko_CV.pdf";
 const IMG = "./assets/img/", DOC = "./assets/docs/";
 
-const CATS = { ld:"Level Design", sys:"Systems & Combat", pz:"Puzzle & Game Design" };
+const CATS = { ld:"Level Design", sys:"Systems & Combat", pz:"Puzzle & Game Design", xl:"Excel Tools" };
 const P = [
  { id:"boberfield", t:"Boberfield", y:"2026", cat:["ld","pz"], thumb:["boberfield-gameplay.gif","1280×720"],
    role:"Lead Level Designer, Enemy Design & 3D Environment Artist", tools:"Unity, C#, Maya, Substance Painter", type:"Team project",
@@ -240,26 +248,41 @@ const P = [
    sum:"A structural reconstruction of a multi-level vertical dungeon inspired by Ice Ruins.",
    pts:["Combined the 2D Wall Merge mechanic with icy-surface physics, level changes and vertical navigation puzzles.","Mapped 3 interconnected floors with key and lock flow diagrams, unlockable shortcuts and non-linear progression.","Click any floor plan to open the zoom viewer."],
    doc:"Zelda_Ice_Ruins_Dungeon_Design.pdf", imgs:[["zelda-floor1.png","2400×1800","Floor 1"],["zelda-floor2.png","2400×1800","Floor 2"],["zelda-floor3.png","2400×1800","Floor 3"]] },
- { id:"systems", t:"Enemy AI Patrol & Troop Simulator", y:"[TODO: year]", cat:["sys"], thumb:null,
-   role:"Technical Level & Systems Designer", tools:"Unreal Engine (Blueprints, Behavior Trees), Unity, Excel", type:"Two sub-projects",
-   sum:"Two technical projects: encounter AI in Unreal and numeric combat balancing in Unity.",
-   pts:["A. Enemy AI Patrol (Unreal): Blueprints and Behavior Trees for dynamic patrols, detection cones, alert and search states, and cover.","B. Troop Simulator (Unity + Excel): data-driven design for troop combat, stats, counters and progression curves."],
-   doc:"AI_Patrol_Systems_Doc.pdf", doc2:"Troop_Simulator_Balance.pdf", imgs:[] },
+ { id:"aipatrol", t:"Enemy AI Patrol (Unreal Engine)", y:"[TODO: year]", cat:["sys"], thumb:["ai-patrol-detection.gif","1280×720"],
+   role:"Technical Level & Systems Designer", tools:"Unreal Engine (Blueprints, Behavior Trees)", type:"Technical showcase (not playable)",
+   sum:"Technical design of encounter AI in Unreal Engine, shown through captures and GIFs of the system running.",
+   pts:["Dynamic patrols built with Blueprints and Behavior Trees.","Detection cones with alert and search states.","Cover behaviour for enemies in combat.","[TODO: añadir una iteración o problema resuelto, por ejemplo sobre la detección o las transiciones de estado]"],
+   imgs:[["ai-patrol-detection.gif","1280×720","Detection cone"],["ai-patrol-alert-states.gif","1280×720","Alert and search states"],["ai-patrol-behavior-tree.png","1600×900","Behavior Tree"],["ai-patrol-blueprint.png","1600×900","Blueprint graph"]] },
+ { id:"troop", t:"Troop Simulator (playable)", y:"[TODO: year]", cat:["sys"], thumb:["troop-simulator-gameplay.gif","1280×720"],
+   role:"Systems Designer (numeric balancing)", tools:"Unity", type:"Playable simulator + balance document",
+   sum:"A playable Unity simulation of troop combat with data-driven balancing. Play it here and read the balance document.",
+   pts:["Troop stats, counters and progression curves.","Numeric balancing of combat between troops (data-driven design).","[TODO: añadir un ejemplo de ajuste de balance]"],
+   play:"troop-simulator", controls:"Controls: [TODO: añadir controles].", doc:"Troop_Simulator_Balance.pdf", imgs:[] },
  { id:"fightgame", t:"Fight Game (playable)", y:"[TODO: year]", cat:["sys"], thumb:["fightgame-gameplay.gif","1280×720"],
    role:"Game Designer, Systems & UI/UX", tools:"Unity, C#", type:"Playable 2D fighting game",
    sum:"A 2D fighting game built in Unity that you can play right here in the browser.",
    pts:["Combat system built around character states, hitboxes and frame data.","Combat HUD: health bars, round counter and visual feedback on hits.","[TODO: añadir 1-2 decisiones de diseño o iteraciones, por ejemplo sobre balance o sensación de combate]"],
-   play:true, controls:"Controls: [TODO: añadir controles].", imgs:[["fightgame-hud.png","1600×900","Combat HUD"]] },
- { id:"games", t:"Dream Keepers & Hermes Go!", y:"[TODO: year]", cat:["sys","pz"], thumb:null,
-   role:"Game Designer, UI/UX & Systems", tools:"Unity", type:"Two game design projects",
-   sum:"Two projects on progression, systems and UX.",
-   pts:["Dream Keepers: narrative systems and Dream Weaving mechanics with roguelite progression and core loops.","Hermes Go!: agile game systems, core loops and UI/UX screen flow."],
-   doc:"Dream_Keepers_GDD.pdf", doc2:"Hermes_Go_GDD.pdf", imgs:[] }
+   play:"fight-game", controls:"Controls: [TODO: añadir controles].", imgs:[["fightgame-hud.png","1600×900","Combat HUD"]] },
+ { id:"hermes", t:"Hermes Go! (playable)", y:"[TODO: year]", cat:["sys","pz"], thumb:["hermesgo-gameplay.gif","1280×720"],
+   role:"Game Designer, UI/UX & Systems", tools:"Unity", type:"Playable game + design document",
+   sum:"A game with agile systems, a clear core loop and a designed UI/UX screen flow. Play it here and read its design document.",
+   pts:["Agile game systems and core loops.","UI/UX screen flow.","[TODO: añadir una decisión de diseño o iteración]"],
+   play:"hermes-go", controls:"Controls: [TODO: añadir controles].", doc:"Hermes_Go_GDD.pdf", imgs:[["hermesgo-ui-flow.png","1600×900","UI/UX screen flow"]] },
+ { id:"dreamkeepers", t:"Dream Keepers (game design document)", y:"[TODO: year]", cat:["pz","sys"], thumb:["dreamkeepers-cover.jpg","1600×900"],
+   role:"Game Designer", tools:"Game Design Document", type:"Mobile game design document",
+   sum:"A game design document for a mobile game. This project is documentation only, with no playable build.",
+   pts:["Narrative systems and Dream Weaving mechanics.","Roguelite progression structure and core loops.","[TODO: añadir plataforma, público objetivo o una decisión de diseño clave]"],
+   doc:"Dream_Keepers_GDD.pdf", imgs:[] },
+ { id:"eldenring", t:"Elden Ring Damage Calculator", y:"[TODO: year]", cat:["xl"], thumb:["eldenring-calculator.png","1600×900"],
+   role:"Systems Designer (data-driven design)", tools:"Microsoft Excel (formulas, lookups, dropdown selectors)", type:"Standalone Excel tool (no game engine)",
+   sum:"An Excel workbook, not a game or a document: pick a character, weapon, armor, enchantment and enemy from dropdowns and see attribute scaling, the damage you deal, and the damage you take. Use it right here in the browser or download the workbook.",
+   pts:["Five dropdown selectors fed by data sheets: 10 character classes, 10 weapons, 10 armor sets, 4 enchantments and 11 enemies.","Attack rating per damage type (physical, magic, fire, lightning, holy): base damage plus attribute scaling, where scaling letters (E to S) map to multipliers.","Damage dealt after enemy defenses (100 / (100 + defense) per damage type) and enchantment buffs, with hits to kill and an alive/dead check.","Bleed model: buildup per hit, hits needed to trigger it, and burst damage.","Reverse view: the damage the enemy deals to you with your armor, your HP remaining and hits until death.","[TODO: añadir de dónde salen los datos y qué hipótesis o simplificaciones has hecho]"],
+   calc:true, xlsx:"Elden_Ring_Damage_Calculator.xlsx", imgs:[["eldenring-calculator.png","1600×900","Calculator sheet"],["eldenring-scaling.png","1600×900","Scaling and damage view"]] }
 ];
 const DOCS = [
  ["Boberfield_Pitch_Doc.pdf","Boberfield: Pitch Doc","Pitch"],["Chamartin_BF2042_LDD.pdf","Chamartín BF2042: Level Design Document","LDD"],
  ["Antpocalypse_GDD.pdf","Antpocalypse: Game Design Document","GDD"],["Zelda_Ice_Ruins_Dungeon_Design.pdf","Ice Ruins: Dungeon Design","Design doc"],
- ["AI_Patrol_Systems_Doc.pdf","Enemy AI Patrol: Systems Doc","Systems"],["Troop_Simulator_Balance.pdf","Troop Simulator: Balance","Systems"],
+ ["Troop_Simulator_Balance.pdf","Troop Simulator: Balance","Systems"],
  ["Dream_Keepers_GDD.pdf","Dream Keepers: Game Design Document","GDD"],["Hermes_Go_GDD.pdf","Hermes Go!: Game Design Document","GDD"],
  ["TFG_Guidance_in_Level_Design.pdf","Thesis: Guidance in Level Design","TFG (9.3/10)"],["Natalia_Ushenko_CV.pdf","Curriculum Vitae","CV"]
 ];
@@ -293,9 +316,43 @@ hydrate($("#v-home")); hydrate($("#v-docs"));
 
 /* Case studies */
 $("#csNav").innerHTML=P.map(p=>`<button data-pick="${p.id}" aria-pressed="false">${p.t}</button>`).join("");
+const ER={"chars":[["Vagabond",15,10,11,14,13,9,9,7,583],["Astrologer",10,14,8,8,12,16,7,9,403],["Hero",15,10,13,12,10,8,9,12,583],["Warrior",12,13,12,11,12,11,9,10,466],["Wretch",12,11,11,11,11,11,11,11,466],["Bandit",12,12,11,10,16,10,9,11,466],["Prophet",11,16,9,14,9,8,13,12,433],["Samurai",14,12,11,14,13,11,9,9,541],["Prisoner",12,14,12,12,13,12,7,11,466],["Confessor",11,14,11,11,11,10,11,10,433]],"weapons":[["Longsword","Sword",110,0,0,0,0,0,"C","C","None","None","None",0.15],["Uchigatana","Katana",115,0,0,0,0,45,"D","C","None","None","C",0.15],["Moonveil","Katana",73,87,0,0,0,50,"E","C","B","None","None",0.15],["Red Bear’s Claw","Claws",104,0,0,0,0,45,"C","E","None","None","None",0.15],["Smithscript Greathammer","Great Hammer",141,0,0,0,0,0,"C","E","E","D","None",0.15],["Azure Glintstone Staff","Staff",24,151,0,0,0,0,"D","None","B","None","None",0.15],["Erdtree Bow","Bow",86,0,0,0,108,0,"E","E","None","D","None",0.15],["Golden Order Greatsword","GreatSword",148,0,0,0,117,45,"E","D","None","C","None",0.15],["Fire Knight’s Greatsword","GreatSword",228,0,168,0,0,45,"A","C","None","D","None",0.15],["Messmer Soldier’s Spear","Spear",274,0,0,203,0,45,"C","C","None","None","None",0.15]],"armors":[["Vagabond Set",26.1,19.4,21.2,17.2,17.1,133],["Astrologer Set",13,26.7,25.4,26,25.4,55],["All Knowing set",25.5,24.6,19.1,20.4,17.8,110],["Azur’s Glintstone Set",13.6,29.2,24.6,25.2,26.5,63],["Beast Champion set",33.5,25.6,27,25.3,26.5,135],["Lionel’s Set",33.5,26.5,28.9,25.6,26.5,235],["Malenia’s Set",23.3,14.4,17,11.4,18.4,90],["Maliketh’s Set",26.5,21.7,22.6,19.2,25.4,135],["Cuckoo Knight Set",26.5,24.6,23.6,17.8,20.4,135],["Albinauric Set",14.9,10.3,11.6,8,10.3,73]],"ench":[["Bloodflame Blade",0,0.2,40],["Golden Vow",0.15,0.1,0],["Flame Grant Me Strength",0.2,0.2,0],["Scholar’s Armament",0,0.3,0]],"enemies":[["Godrick Soldier",384,22,12,10,9,8,200,"Godrick Soldier Sword",110,0,0,0,0,0,0.15],["Raya Lucaria Mage",380,5,15,12,8,10,120,"Raya Lucaria Mage Crystal Shard",20,110,0,0,0,0,0.15],["Margit, the fell omen",4400,114,40,40,40,40,627,"Blade of the Calling",173,0,0,0,105,0,0.15],["Rennala, queen of the full moon",4300,20,70,30,25,35,300,"Rennala Staff",40,140,0,0,0,0,0.15],["Albinauric Raider",1300,20,12,10,9,8,160,"Albinauric Claws",95,0,0,0,0,45,0.15],["Fire Monk",2400,35,18,40,20,15,260,"Flame Blood Cleaver",150,0,60,0,0,45,0.15],["Ice Dragon Cultist",1600,18,15,10,30,12,150,"Storm Ritual Staff",30,0,0,80,0,0,0.15],["Storm Ash Knight",1500,22,20,40,15,35,200,"Ashen Storm Blade",100,0,0,90,60,0,0.15],["Glintstone Dragon",11000,60,90,40,50,20,700,"Dragon GlintBlood Breath",160,160,0,0,0,0,0.15],["Crystalian",1000,150,30,20,18,22,500,"Crystalian Spear",127,40,0,0,0,0,0.15],["Malenia, blade of miquella",4800,35,45,25,30,35,700,"Malenia Katana",180,0,0,0,0,70,0.15]],"scale":{"E":0.2,"D":0.3,"C":0.5,"B":0.7,"A":1,"S":1.3}};
+/* Elden Ring calculator: a port of the Excel workbook, using the same formulas */
+function erCalc(S){const c=ER.chars[S.c],w=ER.weapons[S.w],a=ER.armors[S.a],b=ER.ench[S.b],e=ER.enemies[S.e],k=ER.scale,sc=l=>k[l]||0,add=(x,y)=>x+y;
+ /* you -> enemy */
+ const sum=c[4]*sc(w[8])+c[5]*sc(w[9])+c[6]*sc(w[10])+c[7]*sc(w[11])+c[8]*sc(w[12]);
+ const base=[w[2],w[3],w[4],w[5],w[6]],ar=base.map(x=>x+sum);
+ const buf=[1+b[1]/100,1+b[2]/100,1+b[2]/100,1+b[2]/100,1+b[2]/100];
+ const edef=[2,3,4,5,6].map(i=>100/(100+e[i])),dmg=ar.map((x,i)=>x*buf[i]*edef[i]),hit=dmg.reduce(add,0);
+ const bu=w[7]===0?0:(w[7]+c[8]*sc(w[12]))*(1+b[3]/100),htb=bu===0?0:e[7]/bu,burst=w[13]===0?0:e[1]*w[13];
+ /* enemy -> you */
+ const ebase=[9,10,11,12,13].map(i=>e[i]),pdef=[1,2,3,4,5].map(i=>100/(100+a[i])),ed=ebase.map((x,i)=>x*pdef[i]),taken=ed.reduce(add,0);
+ const pb=e[14],phtb=pb===0?0:Math.ceil((100+a[6])/pb),pburst=c[9]*e[15];
+ return{sum,base,ar,buf,edef,dmg,hit,ehp:e[1],hpLeft:Math.max(0,e[1]-hit),alive:!(hit>=e[1]),htk:hit===0?"-":Math.round(e[1]/hit),bu,htb,burst,avg:htb===0?hit:hit+burst/htb,
+  ebase,pdef,ed,taken,php:c[9],pLeft:Math.max(0,c[9]-taken),pAlive:!(taken>=c[9]),pHtk:taken===0?"-":Math.round(c[9]/taken),pb,phtb,pburst,pavg:phtb===0?taken:taken+pburst/phtb,eweapon:e[8]}}
+const ERS={c:0,w:0,a:0,b:0,e:0},ERT=["Physical","Magic","Fire","Lightning","Holy"],erf=n=>String(Math.round(n*10)/10);
+function calcBox(){return `<h3>Try it: interactive calculator</h3><p class="cap">The same formulas as the Excel workbook, running in your browser. Nothing to download.</p>
+<div class="calc"><div class="sel">${[["c","Character"],["w","Weapon"],["a","Armor"],["b","Enchantment"],["e","Enemy"]].map(([k,l])=>`<label>${l}<select data-k="${k}"></select></label>`).join("")}</div><div id="calcOut"></div></div>`}
+function initCalc(){const def={c:"Vagabond",w:"Smithscript Greathammer",a:"Beast Champion set",b:"Scholar’s Armament",e:"Fire Monk"},src={c:ER.chars,w:ER.weapons,a:ER.armors,b:ER.ench,e:ER.enemies};
+ $$(".calc select").forEach(sel=>{const k=sel.dataset.k;sel.innerHTML=src[k].map((r,i)=>`<option value="${i}">${r[0]}</option>`).join("");
+  ERS[k]=Math.max(0,src[k].findIndex(r=>r[0]===def[k]));sel.value=ERS[k];sel.onchange=()=>{ERS[k]=+sel.value;drawCalc()}});drawCalc()}
+function drawCalc(){const r=erCalc(ERS),en=ER.enemies[ERS.e][0],st=(ok,y,n)=>`<span class="st ${ok?"alive":"dead"}">${ok?y:n}</span>`,pc=x=>Math.max(0,Math.min(100,x)).toFixed(0);
+ const bleed=(bu,htb,burst,avg,who)=>bu?`Bleed: ${erf(bu)} buildup per hit, ${erf(htb)} hits to trigger, ${erf(burst)} burst damage. Average damage per hit including bleed: ${erf(avg)}.`:`Bleed: ${who} causes no bleed.`;
+ $("#calcOut").innerHTML=`<div class="cols">
+ <div class="card"><div class="bd"><h3>You hit ${en}</h3><div class="big">${erf(r.hit)} <small>damage per hit</small></div>
+  <div class="bar"><i style="width:${pc(r.hpLeft/r.ehp*100)}%"></i></div>
+  <p>Enemy HP ${r.ehp} → ${erf(r.hpLeft)} after one hit ${st(r.alive,"ALIVE","DEAD")}<br>Hits to kill: <strong>${r.htk}</strong></p>
+  <p class="cap">${bleed(r.bu,r.htb,r.burst,r.avg,"this weapon")}</p>
+  <div class="tw"><table><tr><th>Type</th><th>Attack rating</th><th>Buff</th><th>Enemy def.</th><th>Damage</th></tr>${ERT.map((t,i)=>`<tr><td>${t}</td><td>${erf(r.ar[i])}</td><td>×${r.buf[i].toFixed(3)}</td><td>×${r.edef[i].toFixed(2)}</td><td>${erf(r.dmg[i])}</td></tr>`).join("")}</table></div></div></div>
+ <div class="card"><div class="bd"><h3>${en} hits you</h3><div class="big">${erf(r.taken)} <small>damage per hit</small></div>
+  <div class="bar"><i style="width:${pc(r.pLeft/r.php*100)}%"></i></div>
+  <p>Your HP ${r.php} → ${erf(r.pLeft)} after one hit ${st(r.pAlive,"ALIVE","DEAD")}<br>Hits until you die: <strong>${r.pHtk}</strong></p>
+  <p class="cap">${r.pb?`Bleed: ${r.pb} buildup per hit, ${r.phtb} hits to trigger, ${erf(r.pburst)} burst damage. Average damage per hit including bleed: ${erf(r.pavg)}.`:"Bleed: this enemy causes no bleed."} Enemy weapon: ${r.eweapon}.</p>
+  <div class="tw"><table><tr><th>Type</th><th>Enemy attack</th><th>Your def.</th><th>Damage</th></tr>${ERT.map((t,i)=>`<tr><td>${t}</td><td>${erf(r.ebase[i])}</td><td>×${r.pdef[i].toFixed(2)}</td><td>${erf(r.ed[i])}</td></tr>`).join("")}</table></div></div></div></div>`}
+
 /* Playable Unity WebGL build: loaded only when the visitor clicks Play */
-function playBox(p){return `<h3>Playable build</h3><div class="game" id="game"><button class="btn" id="playBtn">▶ Play in browser</button>
- <p class="cap">${p.controls} Click inside the game first so it receives keyboard input. Best on desktop. If it does not start, the build is not uploaded yet: place the Unity WebGL export in <span class="mono">./assets/games/fight-game/</span> (with its index.html).</p></div>`}
+function playBox(p){return `<h3>Playable build</h3><div class="game" id="game" data-g="${p.play}"><button class="btn" id="playBtn">▶ Play in browser</button>
+ <p class="cap">${p.controls} Click inside the game first so it receives keyboard input. Best on desktop. If it does not start, the build is not uploaded yet: place the Unity WebGL export in <span class="mono">./assets/games/${p.play}/</span> (with its index.html).</p></div>`}
 function pick(id){const p=P.find(x=>x.id===id)||P[0];
   $$("#csNav button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.pick===p.id));
   const ba=p.ba?`<h3>Before / After</h3><div class="ba" id="ba" style="aspect-ratio:16/9">
@@ -305,10 +362,10 @@ function pick(id){const p=P.find(x=>x.id===id)||P[0];
     <input type="range" min="0" max="100" value="50" aria-label="Compare before and after" id="baR"></div>`:"";
   $("#csBody").innerHTML=`<div>${tags(p.cat)}</div><h2>${p.t}</h2><p class="lead" style="font-size:1.05rem">${p.sum}</p>
    <div class="meta"><div><small>Role</small>${p.role}</div><div><small>Tools</small>${p.tools}</div><div><small>Type</small>${p.type}</div><div><small>Year</small>${p.y}</div></div>
-   <h3>Process &amp; iteration</h3><ul class="chk">${p.pts.map(x=>`<li>${x}</li>`).join("")}</ul>${ba}${p.play?playBox(p):""}
+   <h3>Process &amp; iteration</h3><ul class="chk">${p.pts.map(x=>`<li>${x}</li>`).join("")}</ul>${ba}${p.play?playBox(p):""}${p.calc?calcBox():""}
    ${p.imgs.length?`<div class="media">${p.imgs.map(i=>`<figure style="margin:0">${slot(i[0],i[1])}<figcaption class="cap">${i[2]}</figcaption></figure>`).join("")}</div>`:""}
-   <div class="btns">${p.doc?`<button class="btn" data-doc-go="${p.doc}">Open document</button>`:""}${p.doc2?`<button class="btn ghost" data-doc-go="${p.doc2}">Open second document</button>`:""}</div>`;
-  hydrate($("#csBody"));
+   <div class="btns">${p.doc?`<button class="btn" data-doc-go="${p.doc}">Open document</button>`:""}${p.xlsx?`<a class="btn ghost" href="./assets/docs/${p.xlsx}" download>Download Excel</a>`:""}${p.doc2?`<button class="btn ghost" data-doc-go="${p.doc2}">Open second document</button>`:""}</div>`;
+  hydrate($("#csBody"));if(p.calc)initCalc();
   const r=$("#baR");if(r)r.oninput=()=>{$("#baTop").style.clipPath=`inset(0 ${100-r.value}% 0 0)`;$("#baK").style.left=r.value+"%"}}
 pick("boberfield");
 
@@ -333,7 +390,7 @@ document.addEventListener("click",e=>{
   else if(n=t.closest("[data-doc-go]")){go("docs");openDoc(n.dataset.docGo)}
   else if(n=t.closest("[data-todo=true]")){e.preventDefault();toast("Add this link in the LINKS object (index.html)")}
   else if(n=t.closest(".slot.ok"))lightbox(n.querySelector("img").src);
-  else if(t.id==="playBtn"){$("#game").innerHTML=`<iframe src="./assets/games/fight-game/index.html" title="Fight Game" allowfullscreen allow="fullscreen; gamepad" style="width:100%;aspect-ratio:16/9;border:1px solid var(--line);border-radius:10px;background:#000"></iframe><div class="btns"><button class="btn ghost" id="fsBtn">Fullscreen</button></div>`}
+  else if(t.id==="playBtn"){$("#game").innerHTML=`<iframe src="./assets/games/${$("#game").dataset.g}/index.html" title="Game" allowfullscreen allow="fullscreen; gamepad" style="width:100%;aspect-ratio:16/9;border:1px solid var(--line);border-radius:10px;background:#000"></iframe><div class="btns"><button class="btn ghost" id="fsBtn">Fullscreen</button></div>`}
   else if(t.id==="fsBtn"){$("#game iframe").requestFullscreen?.()}
   else if(t.id==="copyMail"){navigator.clipboard?.writeText(EMAIL).then(()=>toast("Email copied"),()=>toast(EMAIL))||toast(EMAIL)}
 });
@@ -357,7 +414,7 @@ addEventListener("keydown",e=>{if(e.key==="Escape"){$("#lb").classList.remove("o
 
 /* ===================== PENDING FILES CHECKLIST ===================== */
 function pending(){const imgs=new Set();P.forEach(p=>{if(p.thumb)imgs.add(p.thumb[0]);p.imgs.forEach(i=>imgs.add(i[0]));if(p.ba)p.ba.forEach(i=>imgs.add(i))});
-  EXTRA_IMGS.forEach(i=>imgs.add(i[0]));return [...[...imgs].map(f=>[IMG,f,1]),...DOCS.map(d=>[DOC,d[0],0]),["./assets/games/","fight-game/index.html",0]]}
+  EXTRA_IMGS.forEach(i=>imgs.add(i[0]));return [...[...imgs].map(f=>[IMG,f,1]),...DOCS.map(d=>[DOC,d[0],0]),...P.filter(p=>p.play).map(p=>["./assets/games/",p.play+"/index.html",0]),...P.filter(p=>p.xlsx).map(p=>[DOC,p.xlsx,0])]}
 function openChk(){const L=pending();let saved={};try{saved=JSON.parse(localStorage.getItem("chk")||"{}")}catch(e){}
   $("#chkList").innerHTML=L.map(([d,f,isImg])=>`<label data-f="${f}" data-img="${isImg}"><input type="checkbox" ${saved[f]?"checked":""}> ${d}${f}</label>`).join("");
   $("#chk").classList.add("on");
