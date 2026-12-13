@@ -133,11 +133,6 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mute);font-si
   </section>
   <section class="blk"><h2>Featured projects</h2><div class="grid" id="featured"></div></section>
 </div>
-<section class="reel blk"><div class="wrap">
-  <h2>Level Design Reel / Flythroughs</h2>
-  <p>Blockouts, flythroughs and final-art passes in one place. Self-hosted media only, so it plays on any network.</p>
-  <div id="reel"></div>
-</div></section>
 <div class="wrap"><section class="blk"><h2>Skills</h2><div class="cols">
   <div class="card"><h3>Design &amp; Spatial Architecture</h3><ul class="chk">
     <li>Level flow, pacing and encounter rhythm</li><li>Blockout and greyboxing from 2D layouts</li><li>Sightlines, landmarks and player guidance</li>
@@ -186,7 +181,7 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mute);font-si
 <!-- ============ 5. BIO & CONTACT ============ -->
 <div class="view" id="v-bio" hidden><div class="wrap"><section class="blk">
   <div class="cols">
-    <div><h2>Biography</h2>
+    <div><h2>Biography</h2><div class="slot" data-f="profile.jpg" data-d="800×800" style="max-width:240px;margin-bottom:18px"></div>
       <p>I am Natalia Ushenko Levdikova, a Level and Game Designer with a technical and 3D background. I graduated in Interactive Product Design from U-tad in 2026. I plan spaces on paper, build them in Unity or Unreal, and take them to final art when a project needs it.</p>
       <h3>Education</h3><p><strong>U-tad</strong>, Degree in Interactive Product Design (2026). Thesis graded 9.3/10. Honors distinction (9.6) in Advanced Level Design. <span class="mono">[TODO: añadir años exactos]</span></p>
       <h3>Contact</h3>
@@ -294,7 +289,7 @@ const DOCS = [
  ["Dream_Keepers_GDD.pdf","Dream Keepers: Game Design Document","GDD"],["Hermes_Go_GDD.pdf","Hermes Go!: Game Design Document","GDD"],
  ["TFG_Guidance_in_Level_Design.pdf","Thesis: Guidance in Level Design","TFG (9.3/10)"],["Natalia_Ushenko_CV.pdf","Curriculum Vitae","CV"]
 ];
-const EXTRA_IMGS = [["reel-flythrough.gif","1280×720"],["tfg-diagram.png","1600×900"],["profile.png","800×800"]];
+const EXTRA_IMGS = [["tfg-diagram.png","1600×900"],["profile.jpg","800×800"]];
 
 /* ===================== HELPERS ===================== */
 const $ = (s,r=document)=>r.querySelector(s), $$ = (s,r=document)=>[...r.querySelectorAll(s)];
@@ -313,7 +308,6 @@ function card(p){return `<div class="card">${p.thumb?slot(p.thumb[0],"1600×900"
 
 /* ===================== RENDER ===================== */
 $("#featured").innerHTML=["boberfield","chamartin","zelda"].map(i=>card(P.find(p=>p.id===i))).join("");
-$("#reel").innerHTML=slot("reel-flythrough.gif","1280×720");
 $("#filters").innerHTML=[["all","All Projects"],...Object.entries(CATS)].map(([k,v],i)=>`<button class="btn ${i?'ghost':''}" data-f="${k}" aria-pressed="${!i}">${v}</button>`).join("");
 function gallery(f){$("#gallery").innerHTML=P.filter(p=>f==="all"||p.cat.includes(f)).map(card).join("");hydrate($("#gallery"))}
 $("#filters").onclick=e=>{const b=e.target.closest("button");if(!b)return;$$("#filters button").forEach(x=>{x.classList.toggle("ghost",x!==b);x.setAttribute("aria-pressed",x===b)});gallery(b.dataset.f)};
