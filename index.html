@@ -105,6 +105,7 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mute);font-si
 @media(max-width:820px){.stats{grid-template-columns:1fr 1fr}.stats div:nth-child(2){border-right:0}.stats div:nth-child(-n+2){border-bottom:1px solid var(--line)}
 .cols,.docs,.cs{grid-template-columns:1fr}.side{position:static;flex-direction:row;overflow-x:auto}.side button{white-space:nowrap}.brand{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.media img,.ba .slot img{object-fit:contain}.ba .slot{background:#fff}
 </style>
 </head>
 <body>
@@ -196,7 +197,7 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mute);font-si
       <li><strong>Chamartín Station for Battlefield 2042</strong> <span class="mono">[TODO: año]</span></li>
       <li><strong>Antpocalypse</strong> <span class="mono">[TODO: año]</span></li>
       <li><strong>Zelda: Ice Ruins dungeon</strong> <span class="mono">[TODO: año]</span></li>
-      <li><strong>Enemy AI Patrol, Troop Simulator, Fight Game, Hermes Go!, Dream Keepers, Elden Ring Damage Calculator</strong> <span class="mono">[TODO: año]</span></li></ol></div>
+      <li><strong>Enemy AI Patrol, Automatic Combat Simulator, Penguin Runner, Fight Game, Hermes Go!, Dream Keepers, Elden Ring Damage Calculator</strong> <span class="mono">[TODO: año]</span></li></ol></div>
   </div>
   <h2 style="margin-top:40px">GitHub Pages folder structure</h2>
 <pre>portfolio/
@@ -204,7 +205,7 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mute);font-si
 └── assets/
     ├── img/    boberfield-gameplay.gif, chamartin-greybox.jpg, zelda-floor1.png ...
     ├── docs/   Boberfield_Pitch_Doc.pdf, TFG_Guidance_in_Level_Design.pdf ...
-    └── games/   fight-game/, troop-simulator/, hermes-go/  (each one a Unity WebGL build: index.html, Build/, TemplateData/)
+    └── games/   fight-game/, troop-simulator/, penguin-runner/, hermes-go/  (each one a Unity WebGL build: index.html, Build/, TemplateData/)
 Steps: push to a repo, then Settings → Pages → Deploy from branch (main, / root).
 Keep file names exactly as listed (case-sensitive on GitHub Pages).</pre>
   <h2 style="margin-top:32px">Pending files checklist</h2>
@@ -228,16 +229,18 @@ const IMG = "./assets/img/", DOC = "./assets/docs/";
 
 const CATS = { ld:"Level Design", sys:"Systems & Combat", pz:"Puzzle & Game Design", xl:"Excel Tools" };
 const P = [
- { id:"boberfield", t:"Boberfield", y:"2026", cat:["ld","pz"], thumb:["boberfield-gameplay.gif","1280×720"],
+ { id:"boberfield", t:"Boberfield", y:"2026 · In progress", wip:true, cat:["ld","pz"], thumb:["boberfield-gameplay.gif","1280×720"],
    role:"Lead Level Designer, Enemy Design & 3D Environment Artist", tools:"Unity, C#, Maya, Substance Painter", type:"Team project",
    sum:"An action, stealth and puzzle game built on the core mechanic Stress & Swap: the player manages the character's stress level and tactically swaps position or state to beat encounters and environmental hazards.",
    pts:["Designed the full spatial flow, from paper 2D layouts to a Unity blockout.","Paced enemy encounters and calibrated sightlines so the Swap is the rewarded choice.","Modelled props and modular architecture in Maya, with full PBR texturing in Substance Painter."],
-   doc:"Boberfield_Pitch_Doc.pdf", imgs:[["boberfield-gameplay.gif","1280×720","Gameplay"],["boberfield-2d-layout.jpg","1600×900","2D layout"],["boberfield-3d-assets.jpg","1600×900","3D assets"]] },
+   doc:"Boberfield_Presentation.pdf",
+   sliders:[["boberfield-tutorial-basic-layout.png","Tutorial: first basic layout","boberfield-tutorial-top-down.png","Tutorial: top down in Unity"]],
+   imgs:[["boberfield-tutorial-layout.png","1600×900","Tutorial layout (Photoshop, with legend)"],["boberfield-main-characters.jpg","1600×900","Tutorial: main characters"],["boberfield-from-above.jpg","1600×900","Tutorial: from above"],["boberfield-enemy-camp.jpg","1600×900","Tutorial: enemy camp"],["boberfield-mine-entrance.jpg","1600×900","Tutorial: mine entrance"],["boberfield-mine-basic-layout.jpg","1600×900","Level 1: mine basic layout"],["boberfield-mine-layout.jpg","1600×900","Level 1: mine layout"],["boberfield-mine-blockout.jpg","1600×900","Level 1: mine blockout (in progress)"],["boberfield-3d-assets.jpg","1600×900","Tutorial: some 3D assets"]] },
  { id:"chamartin", t:"Chamartín Station · Battlefield 2042", y:"[TODO: year]", cat:["ld"], thumb:["chamartin-greybox.jpg","1600×900"],
    role:"Level Designer", tools:"Unity (ProBuilder)", type:"Level design & blockout",
    sum:"A playable adaptation of Madrid-Chamartín railway station as a multiplayer tactical map for Battlefield 2042.",
    pts:["Adapted real photo references of the station to FPS combat metrics.","Drew 2D game-flow plans: cover zones, chokepoints and flanking routes.","Iteration: initial scale problems in Unity and overly claustrophobic zones led me to rework platform proportions, elevated walkways and firing lines."],
-   doc:"Chamartin_BF2042_LDD.pdf", ba:["chamartin-2d-plan.jpg","chamartin-greybox.jpg"], imgs:[] },
+   doc:"Chamartin_BF2042_LDD.pdf", imgs:[["chamartin-station.jpg","1600×900","Chamartín train station"],["chamartin-basic-zone1.jpg","1600×900","Basic layout: zone 1"],["chamartin-basic-zone2.jpg","1600×900","Basic layout: zone 2"],["chamartin-completed-zone1.jpg","1600×900","Completed layout: zone 1"],["chamartin-completed-zone2.jpg","1600×900","Completed layout: zone 2"],["chamartin-zone2-cafeteria.jpg","1600×900","Zone 2: cafeteria"],["chamartin-zone2-construction.jpg","1600×900","Zone 2: construction zone"],["chamartin-zone2-construction-above.jpg","1600×900","Zone 2: construction zone from above"],["chamartin-zone1-restaurant.jpg","1600×900","Zone 1: restaurant"],["chamartin-zone1-parking.jpg","1600×900","Zone 1: parking"],["chamartin-zone1-entrance.jpg","1600×900","Zone 1: entrance"],["chamartin-level-above.jpg","1600×900","Level from above"]] },
  { id:"antpocalypse", t:"Antpocalypse: Invasion of the Slime Planet", y:"[TODO: year]", cat:["ld"], thumb:["antpocalypse-biomes.jpg","1600×900"],
    role:"Level Designer & Worldbuilder", tools:"Unity", type:"Team project",
    sum:"A platforming, exploration and action game across planetary biomes, where the player uses the unique abilities of different Slime types to cross the environment.",
@@ -252,12 +255,17 @@ const P = [
    role:"Technical Level & Systems Designer", tools:"Unreal Engine (Blueprints, Behavior Trees)", type:"Technical showcase (not playable)",
    sum:"Technical design of encounter AI in Unreal Engine, shown through captures and GIFs of the system running.",
    pts:["Dynamic patrols built with Blueprints and Behavior Trees.","Detection cones with alert and search states.","Cover behaviour for enemies in combat.","[TODO: añadir una iteración o problema resuelto, por ejemplo sobre la detección o las transiciones de estado]"],
-   imgs:[["ai-patrol-detection.gif","1280×720","Detection cone"],["ai-patrol-alert-states.gif","1280×720","Alert and search states"],["ai-patrol-behavior-tree.png","1600×900","Behavior Tree"],["ai-patrol-blueprint.png","1600×900","Blueprint graph"]] },
- { id:"troop", t:"Troop Simulator (playable)", y:"[TODO: year]", cat:["sys"], thumb:["troop-simulator-gameplay.gif","1280×720"],
+   imgs:[["ai-patrol-detection.gif","1280×720","AI dragons reacting"],["ai-patrol-behavior-tree.gif","1280×720","Behavior Tree"]] },
+ { id:"troop", t:"Automatic Combat Simulator", y:"[TODO: year]", cat:["sys"], thumb:["troop-simulator-gameplay.gif","1280×720"],
    role:"Systems Designer (numeric balancing)", tools:"Unity", type:"Playable simulator + balance document",
    sum:"A playable Unity simulation of troop combat with data-driven balancing. Play it here and read the balance document.",
    pts:["Troop stats, counters and progression curves.","Numeric balancing of combat between troops (data-driven design).","[TODO: añadir un ejemplo de ajuste de balance]"],
-   play:"troop-simulator", controls:"Controls: [TODO: añadir controles].", doc:"Troop_Simulator_Balance.pdf", imgs:[] },
+   play:"troop-simulator", controls:"Controls: [TODO: añadir controles].", doc:"Troop_Simulator_Balance.pdf", imgs:[["combat-menu-to-game.gif","1280×720","From main menu to game start"],["combat-pause-menu.png","1600×900","Pause menu"],["combat-knight-stats.png","1600×900","Knight info and stats"],["combat-player-turn.png","1600×900","Player turn screen (Player 1 positions hidden)"]] },
+ { id:"penguin", t:"Penguin Runner", y:"[TODO: year]", cat:["pz"], thumb:["penguin-cover.png","1600×900"],
+   role:"Game Designer, 3D Artist & Programmer", tools:"Unity, Maya", type:"Team project · Completed", h:"What I learned",
+   sum:"A procedural 3D runner where a slot machine twist reframes the genre. Play it right here in the browser.",
+   pts:["A single systemic twist (the slot machine) can completely reframe a genre.","Random outcomes only feel fair when the player has agency over when to trigger them.","Probability-based design needs constant playtesting: what feels balanced on paper plays very differently in the moment."],
+   play:"penguin-runner", controls:"Controls: [TODO: añadir controles].", imgs:[["penguin-gameplay-1.gif","1280×720","Gameplay 1"],["penguin-gameplay-2.gif","1280×720","Gameplay 2"],["penguin-gameplay-3.gif","1280×720","Gameplay 3"]] },
  { id:"fightgame", t:"Fight Game (playable)", y:"[TODO: year]", cat:["sys"], thumb:["fightgame-gameplay.gif","1280×720"],
    role:"Game Designer, Systems & UI/UX", tools:"Unity, C#", type:"Playable 2D fighting game",
    sum:"A 2D fighting game built in Unity that you can play right here in the browser.",
@@ -280,9 +288,9 @@ const P = [
    calc:true, xlsx:"Elden_Ring_Damage_Calculator.xlsx", imgs:[["eldenring-calculator.png","1600×900","Calculator sheet"],["eldenring-scaling.png","1600×900","Scaling and damage view"]] }
 ];
 const DOCS = [
- ["Boberfield_Pitch_Doc.pdf","Boberfield: Pitch Doc","Pitch"],["Chamartin_BF2042_LDD.pdf","Chamartín BF2042: Level Design Document","LDD"],
+ ["Boberfield_Presentation.pdf","Boberfield: Presentation (in progress)","Presentation"],["Chamartin_BF2042_LDD.pdf","Chamartín BF2042: Level Design Document","LDD"],
  ["Antpocalypse_GDD.pdf","Antpocalypse: Game Design Document","GDD"],["Zelda_Ice_Ruins_Dungeon_Design.pdf","Ice Ruins: Dungeon Design","Design doc"],
- ["Troop_Simulator_Balance.pdf","Troop Simulator: Balance","Systems"],
+ ["Troop_Simulator_Balance.pdf","Automatic Combat Simulator: Balance","Systems"],
  ["Dream_Keepers_GDD.pdf","Dream Keepers: Game Design Document","GDD"],["Hermes_Go_GDD.pdf","Hermes Go!: Game Design Document","GDD"],
  ["TFG_Guidance_in_Level_Design.pdf","Thesis: Guidance in Level Design","TFG (9.3/10)"],["Natalia_Ushenko_CV.pdf","Curriculum Vitae","CV"]
 ];
@@ -296,11 +304,11 @@ function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clea
 /* Media slots: load ./assets/img/<file>; if missing, show a labelled placeholder */
 function hydrate(root=document){$$(".slot:not([data-h])",root).forEach(el=>{
   el.dataset.h=1;const f=el.dataset.f,d=el.dataset.d,[w,h]=d.split("×");el.style.aspectRatio=w+"/"+h;
-  const im=new Image();im.alt=f;im.onload=()=>{el.classList.add("ok");el.innerHTML="";el.append(im);el.dataset.ok=1};
+  const im=new Image();im.alt=f;im.onload=()=>{el.classList.add("ok");el.innerHTML="";el.append(im);el.dataset.ok=1;if(el.closest(".media"))el.style.aspectRatio=im.naturalWidth+"/"+im.naturalHeight;const c=el.closest(".ba");if(c&&!el.closest(".top"))c.style.aspectRatio=im.naturalWidth+"/"+im.naturalHeight};
   im.onerror=()=>{el.innerHTML=`<span><b>[PENDING MEDIA: ${f}]</b><small>${d} px · ${IMG}</small></span>`};
   im.src=IMG+f})}
 function card(p){return `<div class="card">${p.thumb?slot(p.thumb[0],"1600×900"):slot("placeholder-"+p.id+".jpg","1600×900")}
-  <div class="bd"><div>${tags(p.cat)}</div><h3>${p.t}</h3><p>${p.role}</p><p class="mono">${p.tools}</p><button class="btn ghost" data-case="${p.id}">Read case study</button></div></div>`}
+  <div class="bd"><div>${tags(p.cat)}</div><h3>${p.t}</h3>${p.wip?'<span class="badge">IN PROGRESS</span>':""}<p>${p.role}</p><p class="mono">${p.tools}</p><button class="btn ghost" data-case="${p.id}">Read case study</button></div></div>`}
 
 /* ===================== RENDER ===================== */
 $("#featured").innerHTML=["boberfield","chamartin","zelda"].map(i=>card(P.find(p=>p.id===i))).join("");
@@ -355,18 +363,20 @@ function playBox(p){return `<h3>Playable build</h3><div class="game" id="game" d
  <p class="cap">${p.controls} Click inside the game first so it receives keyboard input. Best on desktop. If it does not start, the build is not uploaded yet: place the Unity WebGL export in <span class="mono">./assets/games/${p.play}/</span> (with its index.html).</p></div>`}
 function pick(id){const p=P.find(x=>x.id===id)||P[0];
   $$("#csNav button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.pick===p.id));
-  const ba=p.ba?`<h3>Before / After</h3><div class="ba" id="ba" style="aspect-ratio:16/9">
-    <div class="slot-wrap" style="position:absolute;inset:0">${slot(p.ba[1],"1600×900")}</div>
-    <div class="top" id="baTop" style="clip-path:inset(0 50% 0 0)">${slot(p.ba[0],"1600×900")}</div>
-    <div class="knob" id="baK" style="left:50%"></div><em style="left:8px">2D plan</em><em style="right:8px">Greybox in Unity</em>
-    <input type="range" min="0" max="100" value="50" aria-label="Compare before and after" id="baR"></div>`:"";
-  $("#csBody").innerHTML=`<div>${tags(p.cat)}</div><h2>${p.t}</h2><p class="lead" style="font-size:1.05rem">${p.sum}</p>
+  const ba=(p.sliders||[]).map(([f1,l1,f2,l2])=>`<h3>${l1} / ${l2}</h3><div class="ba" style="aspect-ratio:16/9">
+    <div style="position:absolute;inset:0">${slot(f2,"1600×900")}</div>
+    <div class="top" style="clip-path:inset(0 50% 0 0)">${slot(f1,"1600×900")}</div>
+    <div class="knob" style="left:50%"></div>
+    <input type="range" min="0" max="100" value="50" aria-label="Compare ${l1} and ${l2}"></div>
+    <p class="cap">Left: ${l1}. Right: ${l2}.</p>
+    <div class="btns"><button class="btn ghost" data-zoom="${f1}">Enlarge ${l1}</button><button class="btn ghost" data-zoom="${f2}">Enlarge ${l2}</button></div>`).join("");
+  $("#csBody").innerHTML=`<div>${tags(p.cat)}</div><h2>${p.t}</h2>${p.wip?'<span class="badge">IN PROGRESS</span>':""}<p class="lead" style="font-size:1.05rem">${p.sum}</p>
    <div class="meta"><div><small>Role</small>${p.role}</div><div><small>Tools</small>${p.tools}</div><div><small>Type</small>${p.type}</div><div><small>Year</small>${p.y}</div></div>
-   <h3>Process &amp; iteration</h3><ul class="chk">${p.pts.map(x=>`<li>${x}</li>`).join("")}</ul>${ba}${p.play?playBox(p):""}${p.calc?calcBox():""}
+   <h3>${p.h||"Process &amp; iteration"}</h3><ul class="chk">${p.pts.map(x=>`<li>${x}</li>`).join("")}</ul>${ba}${p.play?playBox(p):""}${p.calc?calcBox():""}
    ${p.imgs.length?`<div class="media">${p.imgs.map(i=>`<figure style="margin:0">${slot(i[0],i[1])}<figcaption class="cap">${i[2]}</figcaption></figure>`).join("")}</div>`:""}
    <div class="btns">${p.doc?`<button class="btn" data-doc-go="${p.doc}">Open document</button>`:""}${p.xlsx?`<a class="btn ghost" href="./assets/docs/${p.xlsx}" download>Download Excel</a>`:""}${p.doc2?`<button class="btn ghost" data-doc-go="${p.doc2}">Open second document</button>`:""}</div>`;
   hydrate($("#csBody"));if(p.calc)initCalc();
-  const r=$("#baR");if(r)r.oninput=()=>{$("#baTop").style.clipPath=`inset(0 ${100-r.value}% 0 0)`;$("#baK").style.left=r.value+"%"}}
+  $$("#csBody .ba").forEach(x=>$("input",x).oninput=e=>{const v=e.target.value;$(".top",x).style.clipPath=`inset(0 ${100-v}% 0 0)`;$(".knob",x).style.left=v+"%"})}
 pick("boberfield");
 
 /* Docs viewer */
@@ -385,6 +395,7 @@ document.addEventListener("click",e=>{
   const t=e.target;let n;
   if(n=t.closest("[data-go]")){e.preventDefault();go(n.dataset.go)}
   else if(n=t.closest("[data-case]")){go("cases");pick(n.dataset.case)}
+  else if(n=t.closest("[data-zoom]"))lightbox(IMG+n.dataset.zoom);
   else if(n=t.closest("[data-pick]"))pick(n.dataset.pick);
   else if(n=t.closest("[data-doc]"))openDoc(n.dataset.doc);
   else if(n=t.closest("[data-doc-go]")){go("docs");openDoc(n.dataset.docGo)}
@@ -413,7 +424,7 @@ stage.onpointermove=e=>{if(drag){tx=e.clientX-drag[0];ty=e.clientY-drag[1];apply
 addEventListener("keydown",e=>{if(e.key==="Escape"){$("#lb").classList.remove("on");$("#chk").classList.remove("on")}});
 
 /* ===================== PENDING FILES CHECKLIST ===================== */
-function pending(){const imgs=new Set();P.forEach(p=>{if(p.thumb)imgs.add(p.thumb[0]);p.imgs.forEach(i=>imgs.add(i[0]));if(p.ba)p.ba.forEach(i=>imgs.add(i))});
+function pending(){const imgs=new Set();P.forEach(p=>{if(p.thumb)imgs.add(p.thumb[0]);p.imgs.forEach(i=>imgs.add(i[0]));(p.sliders||[]).forEach(x=>{imgs.add(x[0]);imgs.add(x[2])});if(p.ba)p.ba.forEach(i=>imgs.add(i))});
   EXTRA_IMGS.forEach(i=>imgs.add(i[0]));return [...[...imgs].map(f=>[IMG,f,1]),...DOCS.map(d=>[DOC,d[0],0]),...P.filter(p=>p.play).map(p=>["./assets/games/",p.play+"/index.html",0]),...P.filter(p=>p.xlsx).map(p=>[DOC,p.xlsx,0])]}
 function openChk(){const L=pending();let saved={};try{saved=JSON.parse(localStorage.getItem("chk")||"{}")}catch(e){}
   $("#chkList").innerHTML=L.map(([d,f,isImg])=>`<label data-f="${f}" data-img="${isImg}"><input type="checkbox" ${saved[f]?"checked":""}> ${d}${f}</label>`).join("");
