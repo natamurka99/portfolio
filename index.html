@@ -261,7 +261,7 @@ const P = [
    sum:"A playable Unity simulation of troop combat with data-driven balancing. Play it here and read the balance document.",
    pts:["Troop stats, counters and progression curves.","Numeric balancing of combat between troops (data-driven design).","[TODO: añadir un ejemplo de ajuste de balance]"],
    play:"troop-simulator", controls:"Controls: [TODO: añadir controles].", doc:"Troop_Simulator_Balance.pdf", imgs:[["combat-menu-to-game.gif","1280×720","From main menu to game start"],["combat-pause-menu.png","1600×900","Pause menu"],["combat-knight-stats.png","1600×900","Knight info and stats"],["combat-player-turn.png","1600×900","Player turn screen (Player 1 positions hidden)"]] },
- { id:"penguin", t:"Penguin Runner", y:"[TODO: year]", cat:["pz"], thumb:["penguin-cover.png","1600×900"],
+ { id:"penguin", t:"Penguin Runner", y:"[TODO: year]", cat:["pz"], thumb:["penguin-cover.gif","1600×900"],
    role:"Game Designer, 3D Artist & Programmer", tools:"Unity, Maya", type:"Team project · Completed", h:"What I learned",
    sum:"A procedural 3D runner where a slot machine twist reframes the genre.",
    pts:["A single systemic twist (the slot machine) can completely reframe a genre.","Random outcomes only feel fair when the player has agency over when to trigger them.","Probability-based design needs constant playtesting: what feels balanced on paper plays very differently in the moment."],
@@ -271,7 +271,7 @@ const P = [
    sum:"A 2D fighting game built in Unity that you can play right here in the browser.",
    pts:["Combat system built around character states, hitboxes and frame data.","Combat HUD: health bars, round counter and visual feedback on hits.","[TODO: añadir 1-2 decisiones de diseño o iteraciones, por ejemplo sobre balance o sensación de combate]"],
    play:"fight-game", controls:"Controls: [TODO: añadir controles].", imgs:[["fightgame-hud.png","1600×900","Combat HUD"]] },
- { id:"hermes", t:"Hermes Go! (playable)", y:"[TODO: year]", cat:["sys","pz"], thumb:["hermesgo-gameplay.gif","1280×720"],
+ { id:"hermes", t:"Hermes Go! (playable)", y:"[TODO: year]", cat:["sys","pz"], thumb:["hermesgo-gameplay.png","1280×720"],
    role:"Game Designer, UI/UX & Systems", tools:"Unity", type:"Playable game + design document",
    sum:"A game with agile systems, a clear core loop and a designed UI/UX screen flow. Play it here and read its design document.",
    pts:["Agile game systems and core loops.","UI/UX screen flow.","[TODO: añadir una decisión de diseño o iteración]"],
@@ -301,11 +301,12 @@ const $ = (s,r=document)=>r.querySelector(s), $$ = (s,r=document)=>[...r.querySe
 const slot = (f,d,c="")=>`<div class="slot ${c}" data-f="${f}" data-d="${d}"></div>`;
 const tags = a=>a.map(c=>`<span class="tag">${CATS[c]}</span>`).join("");
 function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),2200)}
+const upExt=f=>f.replace(/\.\w+$/,x=>x.toUpperCase());
 /* Media slots: load ./assets/img/<file>; if missing, show a labelled placeholder */
 function hydrate(root=document){$$(".slot:not([data-h])",root).forEach(el=>{
   el.dataset.h=1;const f=el.dataset.f,d=el.dataset.d,[w,h]=d.split("×");el.style.aspectRatio=w+"/"+h;
   const im=new Image();im.alt=f;im.onload=()=>{el.classList.add("ok");el.innerHTML="";el.append(im);el.dataset.ok=1;if(el.closest(".media"))el.style.aspectRatio=im.naturalWidth+"/"+im.naturalHeight;const c=el.closest(".ba");if(c&&!el.closest(".top"))c.style.aspectRatio=im.naturalWidth+"/"+im.naturalHeight};
-  im.onerror=()=>{el.innerHTML=`<span><b>[PENDING MEDIA: ${f}]</b><small>${d} px · ${IMG}</small></span>`};
+  im.onerror=()=>{if(!im.dataset.alt){im.dataset.alt=1;im.src=IMG+upExt(f);return}el.innerHTML=`<span><b>[PENDING MEDIA: ${f}]</b><small>${d} px · ${IMG}</small></span>`};
   im.src=IMG+f})}
 function card(p){return `<div class="card">${p.thumb?slot(p.thumb[0],"1600×900"):slot("placeholder-"+p.id+".png","1600×900")}
   <div class="bd"><div>${tags(p.cat)}</div><h3>${p.t}</h3>${p.wip?'<span class="badge">IN PROGRESS</span>':""}<p>${p.role}</p><p class="mono">${p.tools}</p><button class="btn ghost" data-case="${p.id}">Read case study</button></div></div>`}
@@ -395,7 +396,7 @@ document.addEventListener("click",e=>{
   const t=e.target;let n;
   if(n=t.closest("[data-go]")){e.preventDefault();go(n.dataset.go)}
   else if(n=t.closest("[data-case]")){go("cases");pick(n.dataset.case)}
-  else if(n=t.closest("[data-zoom]"))lightbox(IMG+n.dataset.zoom);
+  else if(n=t.closest("[data-zoom]")){const i=$(`#csBody .slot[data-f="${n.dataset.zoom}"] img`);if(i)lightbox(i.src)}
   else if(n=t.closest("[data-pick]"))pick(n.dataset.pick);
   else if(n=t.closest("[data-doc]"))openDoc(n.dataset.doc);
   else if(n=t.closest("[data-doc-go]")){go("docs");openDoc(n.dataset.docGo)}
@@ -432,7 +433,7 @@ function openChk(){const L=pending();let saved={};try{saved=JSON.parse(localStor
   $$("#chkList label").forEach(l=>{const cb=l.firstElementChild;
     const mark=()=>{l.classList.toggle("done",cb.checked);upd()};
     cb.onchange=()=>{saved[l.dataset.f]=cb.checked;try{localStorage.setItem("chk",JSON.stringify(saved))}catch(e){}mark()};
-    if(l.dataset.img==="1"){const t=new Image();t.onload=()=>{cb.checked=true;mark()};t.src=IMG+l.dataset.f}mark()});
+    if(l.dataset.img==="1"){const t=new Image();t.onload=()=>{cb.checked=true;mark()};t.onerror=()=>{t.onerror=null;t.src=IMG+upExt(l.dataset.f)};t.src=IMG+l.dataset.f}mark()});
   function upd(){const n=$$("#chkList input:checked").length;$("#chkSum").textContent=`${n} of ${L.length} files ready. Images are detected automatically; tick PDFs by hand.`}}
 $("#openChk").onclick=$("#fab").onclick=openChk;$("#chkX").onclick=()=>$("#chk").classList.remove("on");
 </script>
