@@ -354,7 +354,7 @@ const P = [
    sum:"A game design document for a mobile tower defense: a child's plush toys hold the line against nightmares on a lane-based grid. Documentation only, with no playable build.",
    pts:["Platform and audience: touchscreen mobile game, with a campaign aimed at casual players and an Endless Dream mode for players looking for a challenge.", "Resource play: Dream Energy buys and places toys, while the Dream Bar represents the child's sleep. If it empties, the level is lost.", "Dream Weaving: with a full Dream Bar, glowing enemies drop coloured fragments, and combining three triggers one of ten abilities.", "Seven plush toys and eight enemy types with distinct behaviours.", "Chapters of 10 levels, each themed around a dream, adding new enemies, obstacles and terrain changes."],
    doc:"Dream_Keepers_GDD.pdf", imgs:[] },
- { id:"tft", t:"Unpleasant Dynamics in Teamfight Tactics", cat:["sys"], thumb:["tft-cover.png","1600×900"],
+ { id:"tft", t:"Unpleasant Dynamics in Teamfight Tactics", cat:["sys"], thumb:["tft-cover.jpg","1600×900"],
    role:"Game Design Analyst (author)", tools:"Critical analysis · Multiplayer systems", type:"Critical analysis document (no playable build)", h:"The analysis",
    sum:"A critical analysis of Teamfight Tactics (TFT), Riot Games’ auto-battler. It identifies two persistent design problems that damage the player experience, explains what causes them and proposes a concrete solution for each.",
    pts:["The game: eight players buy champions from a shared pool, combine their traits and fight automated rounds until one is left standing. Double Up, added in late 2021, brought a cooperative mode where two players share a single health bar and can send each other units and items. TFT was chosen because it offers both competition and cooperation, and because the author has spent many hours in both modes.",
@@ -387,14 +387,17 @@ const slot = (f,d,c="")=>`<div class="slot ${c}" data-f="${f}" data-d="${d}"></d
 const tags = a=>a.map(c=>`<span class="tag c-${c}">${CATS[c]}</span>`).join("");
 function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),2200)}
 const upExt=f=>f.replace(/\.\w+$/,x=>x.toUpperCase());
+/* Candidate file names to try, in order: exact name, UPPER extension, then other common extensions (any case) */
+const candidates=f=>{const b=f.replace(/\.\w+$/,""),out=[f,upExt(f)];["png","PNG","jpg","JPG","jpeg","JPEG","gif","GIF","webp","WEBP"].forEach(e=>out.push(b+"."+e));return [...new Set(out)]};
 /* Media slots: load ./assets/img/<file>; if missing, show a labelled placeholder */
 const DBG=/[?&]debug/.test(location.search);
 const lazyIO="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){lazyIO.unobserve(en.target);en.target._load&&en.target._load()}}),{rootMargin:"500px 0px"}):null;
 function hydrate(root=document){$$(".slot:not([data-h])",root).forEach(el=>{
   el.dataset.h=1;const f=el.dataset.f,d=el.dataset.d,[w,h]=d.split("×");el.style.aspectRatio=w+"/"+h;
   el._load=()=>{const im=new Image();im.decoding="async";im.alt=f;im.onload=()=>{el.classList.add("ok");el.innerHTML="";el.append(im);el.dataset.ok=1;if(el.closest(".media"))el.style.aspectRatio=im.naturalWidth+"/"+im.naturalHeight;const c=el.closest(".ba");if(c&&!el.closest(".top"))c.style.aspectRatio=im.naturalWidth+"/"+im.naturalHeight};
-    im.onerror=()=>{if(!im.dataset.alt){im.dataset.alt=1;im.src=IMG+upExt(f);return}console.warn("[portfolio] Image not found:",IMG+f);el.innerHTML=`<span title="${f}"><small>${DBG?"Missing: "+f:"Image coming soon"}</small></span>`};
-    im.src=IMG+f};
+    const cand=candidates(f);let ci=0;
+    im.onerror=()=>{if(++ci<cand.length){im.src=IMG+encodeURI(cand[ci]);return}console.warn("[portfolio] Image not found:",IMG+f);el.innerHTML=`<span title="${f}"><small>${DBG?"Missing: "+f:"Image coming soon"}</small></span>`};
+    im.src=IMG+encodeURI(cand[0])};
   lazyIO?lazyIO.observe(el):el._load()})}
 function card(p){return `<div class="card pc" data-c="${p.cat[0]}">${p.thumb?slot(p.thumb[0],"1600×900"):slot("placeholder-"+p.id+".png","1600×900")}
   <div class="bd"><div>${tags(p.cat)}</div><h3>${p.t}</h3>${p.wip?'<span class="badge">IN PROGRESS</span>':""}<p>${p.role}</p><p class="mono">${p.tools}</p><button class="btn ghost" data-case="${p.id}">Read case study</button></div></div>`}
