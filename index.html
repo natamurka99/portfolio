@@ -179,6 +179,16 @@ footer{position:relative;border-top:0}footer:before{content:"";position:absolute
 .rv{opacity:0}.rv.in{opacity:1;animation:up .75s cubic-bezier(.2,.7,.2,1) backwards}
 @media(max-width:820px){.stats{grid-template-columns:1fr 1fr}.hero{padding-top:64px}}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1!important}.rv.in,.hero>*,.blob,.marq div,.rot{animation:none!important}.card,.btn{transition:none}}
+
+/* ==================== PERFORMANCE FIX (GPU) ==================== */
+.blob{filter:none;will-change:transform}
+.b1{background:radial-gradient(closest-side,#F97316,transparent)}
+.b2{background:radial-gradient(closest-side,#DB2777,transparent)}
+.b3{background:radial-gradient(closest-side,#7C3AED,transparent)}
+html.playing .blob,html.playing .marq div,html.playing .rot,html.playing .floor,html.playing .btn:after{animation:none!important}
+html.playing header{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--bg)}
+html.playing .card:after{display:none}
+html.playing .bg{display:none}
 </style>
 </head>
 <body>
@@ -378,11 +388,14 @@ const tags = a=>a.map(c=>`<span class="tag c-${c}">${CATS[c]}</span>`).join("");
 function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),2200)}
 const upExt=f=>f.replace(/\.\w+$/,x=>x.toUpperCase());
 /* Media slots: load ./assets/img/<file>; if missing, show a labelled placeholder */
+const DBG=/[?&]debug/.test(location.search);
+const lazyIO="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){lazyIO.unobserve(en.target);en.target._load&&en.target._load()}}),{rootMargin:"500px 0px"}):null;
 function hydrate(root=document){$$(".slot:not([data-h])",root).forEach(el=>{
   el.dataset.h=1;const f=el.dataset.f,d=el.dataset.d,[w,h]=d.split("×");el.style.aspectRatio=w+"/"+h;
-  const im=new Image();im.alt=f;im.onload=()=>{el.classList.add("ok");el.innerHTML="";el.append(im);el.dataset.ok=1;if(el.closest(".media"))el.style.aspectRatio=im.naturalWidth+"/"+im.naturalHeight;const c=el.closest(".ba");if(c&&!el.closest(".top"))c.style.aspectRatio=im.naturalWidth+"/"+im.naturalHeight};
-  im.onerror=()=>{if(!im.dataset.alt){im.dataset.alt=1;im.src=IMG+upExt(f);return}el.innerHTML=`<span title="${f}"><small>Image coming soon</small></span>`};
-  im.src=IMG+f})}
+  el._load=()=>{const im=new Image();im.decoding="async";im.alt=f;im.onload=()=>{el.classList.add("ok");el.innerHTML="";el.append(im);el.dataset.ok=1;if(el.closest(".media"))el.style.aspectRatio=im.naturalWidth+"/"+im.naturalHeight;const c=el.closest(".ba");if(c&&!el.closest(".top"))c.style.aspectRatio=im.naturalWidth+"/"+im.naturalHeight};
+    im.onerror=()=>{if(!im.dataset.alt){im.dataset.alt=1;im.src=IMG+upExt(f);return}console.warn("[portfolio] Image not found:",IMG+f);el.innerHTML=`<span title="${f}"><small>${DBG?"Missing: "+f:"Image coming soon"}</small></span>`};
+    im.src=IMG+f};
+  lazyIO?lazyIO.observe(el):el._load()})}
 function card(p){return `<div class="card pc" data-c="${p.cat[0]}">${p.thumb?slot(p.thumb[0],"1600×900"):slot("placeholder-"+p.id+".png","1600×900")}
   <div class="bd"><div>${tags(p.cat)}</div><h3>${p.t}</h3>${p.wip?'<span class="badge">IN PROGRESS</span>':""}<p>${p.role}</p><p class="mono">${p.tools}</p><button class="btn ghost" data-case="${p.id}">Read case study</button></div></div>`}
 
@@ -436,7 +449,7 @@ function drawCalc(){const r=erCalc(ERS),en=ER.enemies[ERS.e][0],st=(ok,y,n)=>`<s
 /* Playable Unity WebGL build: loaded only when the visitor clicks Play */
 function playBox(p){return `<h3>Playable build</h3><div class="game" id="game" data-g="${p.play}"><button class="btn" id="playBtn">▶ Play in browser</button>
  <p class="cap">${p.controls} Best on desktop.</p></div>`}
-function pick(id){const p=P.find(x=>x.id===id)||P[0];
+function pick(id){document.documentElement.classList.remove("playing");const p=P.find(x=>x.id===id)||P[0];
   $$("#csNav button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.pick===p.id));
   const ba=(p.sliders||[]).map(([f1,l1,f2,l2])=>`<h3>${l1} / ${l2}</h3><div class="ba" style="aspect-ratio:16/9">
     <div style="position:absolute;inset:0">${slot(f2,"1600×900")}</div>
@@ -461,7 +474,7 @@ function openDoc(f){const d=DOCS.find(x=>x[0]===f);if(!d)return;
 
 /* ===================== ROUTER ===================== */
 const VIEWS=["home","portfolio","cases","docs","bio"];
-function go(v){if(!VIEWS.includes(v))v="home";
+function go(v){if(!VIEWS.includes(v))v="home";document.documentElement.classList.remove("playing");
   VIEWS.forEach(x=>{$("#v-"+x).hidden=x!==v});
   $$("nav button").forEach(b=>b.toggleAttribute("aria-current",b.dataset.go===v)||b.removeAttribute("aria-current"));
   $$("nav button").forEach(b=>{if(b.dataset.go===v)b.setAttribute("aria-current","page")});
@@ -476,7 +489,7 @@ document.addEventListener("click",e=>{
   else if(n=t.closest("[data-doc-go]")){go("docs");openDoc(n.dataset.docGo)}
   else if(n=t.closest("[data-todo=true]")){e.preventDefault();toast("Add this link in the LINKS object (index.html)")}
   else if(n=t.closest(".slot.ok"))lightbox(n.querySelector("img").src);
-  else if(t.id==="playBtn"){$("#game").innerHTML=`<iframe src="./assets/games/${$("#game").dataset.g}/index.html" title="Game" allowfullscreen allow="fullscreen; gamepad" style="width:100%;aspect-ratio:16/9;border:1px solid var(--line);border-radius:10px;background:#000"></iframe><div class="btns"><button class="btn ghost" id="fsBtn">Fullscreen</button></div>`}
+  else if(t.id==="playBtn"){$("#game").innerHTML=`<iframe src="./assets/games/${$("#game").dataset.g}/index.html" title="Game" allowfullscreen allow="fullscreen; gamepad" style="width:100%;aspect-ratio:16/9;border:1px solid var(--line);border-radius:10px;background:#000"></iframe><div class="btns"><button class="btn ghost" id="fsBtn">Fullscreen</button><a class="btn ghost" href="./assets/games/${$("#game").dataset.g}/index.html" target="_blank" rel="noopener">Open in new tab</a></div>`;document.documentElement.classList.add("playing")}
   else if(t.id==="fsBtn"){$("#game iframe").requestFullscreen?.()}
   else if(t.id==="copyMail"){navigator.clipboard?.writeText(EMAIL).then(()=>toast("Email copied"),()=>toast(EMAIL))||toast(EMAIL)}
 });
@@ -517,7 +530,7 @@ addEventListener("keydown",e=>{if(e.key==="Escape"){$("#lb").classList.remove("o
  function count(b){const t=b.dataset.t||(b.dataset.t=b.textContent),m=t.match(/[\d.]+/);if(!m)return;const end=parseFloat(m[0]),dec=(m[0].split(".")[1]||"").length,t0=performance.now();
   const step=n=>{const k=Math.min(1,(n-t0)/1100),v=end*(1-Math.pow(1-k,3));b.textContent=t.replace(m[0],v.toFixed(dec));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
  const co=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){co.unobserve(en.target);$$("b",en.target).forEach(count)}}),{threshold:.4});
- let tm;const scan=()=>{let i=0;$$(".card:not(.rv),.tl li:not(.rv),.media figure:not(.rv),.stats>div:not(.rv),section.blk>h2:not(.rv),.ba:not(.rv)").forEach(el=>{if(el.closest("#calcOut"))return;el.classList.add("rv");el.style.animationDelay=(i++%6)*70+"ms";io.observe(el)});
+ let tm;const scan=()=>{let i=0;$$(".card:not(.rv),.tl li:not(.rv),.stats>div:not(.rv),section.blk>h2:not(.rv)").forEach(el=>{if(el.closest("#calcOut"))return;el.classList.add("rv");el.style.animationDelay=(i++%6)*70+"ms";io.observe(el)});
   $$(".stats:not([data-c])").forEach(x=>{x.dataset.c=1;co.observe(x)})};
  new MutationObserver(()=>{clearTimeout(tm);tm=setTimeout(scan,30)}).observe($("main"),{childList:true,subtree:true,attributes:true,attributeFilter:["hidden"]});scan()
 })();
